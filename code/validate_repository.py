@@ -144,7 +144,7 @@ def verify_screening(workbook, flow, ledger):
         "Records excluded at title / abstract": screening[final_abstract_exclusion],
         "Reports sought for retrieval": retrieval["Retrieved"] + retrieval["Not retrieved"],
         "...forwarded by the screen": screening[forwarded],
-        "...screened out but read anyway": screening[reconsidered],
+        "...sought after abstract exclusion": screening[reconsidered],
         "Reports not retrieved": retrieval["Not retrieved"],
         "Reports assessed for eligibility": retrieval["Retrieved"],
         "Reports excluded, with reasons": eligibility[full_text_exclusion],

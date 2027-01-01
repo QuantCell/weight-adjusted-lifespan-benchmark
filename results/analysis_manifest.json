@@ -17,6 +17,6 @@
     "interventions_by_replication.csv": 42,
     "itp_sex_residuals.csv": 12
   },
-  "source_sha256": "2e1cda5c6c24910ee0a4ad05f036426c3946270014a372c81e2344dc5c3d9f0a",
+  "source_sha256": "1a8e246c38a5cef2256f01ce6a97d6d2a6e5727ab1362ba768d55030c9bad54d",
   "source_workbook": "benchmark.xlsx"
 }

@@ -575,14 +575,13 @@ def figure_prisma_flow(wb, stem, dpi):
     arms = g("Experiments included (publication × sex × dose)",
              g("Arms (publication x sex x dose) included"))
     chased = g("Identified by citation checking: reports sought")
-    # Read, not derived. Taking "forwarded" as screened minus excluded lumps in the reports that
-    # were screened out and read anyway, and the flow then reported none of them.
+    # The ledger separates reports forwarded from those sought after abstract exclusion.
     forwarded = g("...forwarded by the screen")
-    recovered = g("...screened out but read anyway")
-    if forwarded + recovered + chased != sought:
-        raise SystemExit("the reports sought (%d) do not split into forwarded (%d), screened out "
-                         "but read anyway (%d) and citation checking (%d)"
-                         % (sought, forwarded, recovered, chased))
+    reconsidered = g("...sought after abstract exclusion")
+    if forwarded + reconsidered + chased != sought:
+        raise SystemExit("the reports sought (%d) do not split into forwarded (%d), sought after "
+                         "abstract exclusion (%d) and citation checking (%d)"
+                         % (sought, forwarded, reconsidered, chased))
 
     head, rest, n_reports = prisma_exclusion_reasons(wb)
     if n_reports != exc_ft:
@@ -647,7 +646,7 @@ def figure_prisma_flow(wb, stem, dpi):
 
     box(0.9, 6.6, 4.2, 1.5, ["Reports sought for retrieval (n = %d)" % sought,
                              "    forwarded by the screen  %d" % forwarded,
-                             "    screened out but re-assessed  %d" % recovered,
+                             "    sought after abstract exclusion  %d" % reconsidered,
                              "    citation checking  %d" % chased])
     box(5.6, 6.85, 3.8, 1.0, ["Reports not retrieved", "(n = %d)" % notret])
     arrow(5.1, 7.35, 5.6, 7.35)
@@ -666,7 +665,7 @@ def figure_prisma_flow(wb, stem, dpi):
     arrow(3.0, 5.0, 3.0, 3.0)
 
     box(0.9, 2.0, 4.2, 1.0, ["Studies included (n = %d)" % included,
-                             "Arms included (n = %d)" % arms])
+                             "Experiments included (n = %d)" % arms])
 
     ax.text(0.9, 1.75,
             "Counts are read from the PRISMA flow sheet of the deposited workbook.\n"
@@ -674,10 +673,10 @@ def figure_prisma_flow(wb, stem, dpi):
             "The protocol was not prospectively registered.",
             fontsize=6.8, va="top", color="#333333", linespacing=1.5)
     print("  PRISMA flow: %s identified, %s duplicates, %s unique, %s by automation, %s screened, "
-          "%d sought (%d forwarded + %d re-assessed + %d chased), %d not retrieved, %d assessed, "
+          "%d sought (%d forwarded + %d after abstract exclusion + %d chased), %d not retrieved, %d assessed, "
           "%d included"
           % (f"{identified:,}", f"{duplicates:,}", f"{unique:,}", f"{automated:,}",
-             f"{screened:,}", sought, forwarded, recovered, chased, notret, assessed, included))
+             f"{screened:,}", sought, forwarded, reconsidered, chased, notret, assessed, included))
     return save_outputs(fig, stem, dpi)
 
 
