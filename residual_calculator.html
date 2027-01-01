@@ -34,7 +34,7 @@
        font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
   .wrap{max-width:1120px;margin:0 auto;padding:28px 20px 40px}
   header{margin-bottom:22px}
-  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.07em;
            color:var(--muted);margin:0 0 8px}
   h1{font-family:var(--serif);font-weight:600;font-size:clamp(26px,4vw,38px);line-height:1.12;margin:0 0 10px;
      letter-spacing:-.01em}
@@ -42,7 +42,7 @@
   main{display:grid;grid-template-columns:352px minmax(0,1fr);gap:20px;align-items:start}
   @media (max-width:880px){main{grid-template-columns:1fr}}
   .card{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:20px}
-  h2{font-family:var(--sans);font-size:11px;letter-spacing:.13em;text-transform:uppercase;
+  h2{font-family:var(--sans);font-size:11px;letter-spacing:.06em;
      color:var(--muted);margin:0 0 16px;font-weight:600}
   .field{margin-bottom:16px}
   label{display:block;font-weight:600;font-size:13.5px;margin-bottom:5px}
@@ -71,7 +71,7 @@
   #tip .ds{color:#AFC3D2;display:block;margin-bottom:6px}
   #tip .sr{color:#8FA6B8;display:block;font-size:11.5px;margin-bottom:6px}
   #tip .cnt{display:block;font-weight:600;font-size:12px;color:#FFD9A0;margin-bottom:5px;
-            letter-spacing:.03em;text-transform:uppercase}
+            letter-spacing:.03em}
   #tip dl{margin:0;display:grid;grid-template-columns:auto auto;gap:1px 12px}
   #tip ul.arms{list-style:none;margin:7px 0 0;padding:7px 0 0;border-top:1px solid rgba(255,255,255,.16)}
   #tip ul.arms li{margin:0 0 6px}
@@ -234,6 +234,12 @@ function residualOf(a){
   return a[1] - b * Math.max(0, a[0]);
 }
 
+function sourceLabel(a){
+  const author = a[7].replace(/^\p{Lu}{2,}(?= \p{Lu}{1,3}$)/u,
+    surname => surname[0] + surname.slice(1).toLowerCase());
+  return [author, a[8]].filter(Boolean).join(' ');
+}
+
 function showTip(pt, clientX, clientY){
   const tip = document.getElementById('tip');
   // Arms can share a coordinate, most often on the no-weight-change line. A single arm
@@ -252,7 +258,7 @@ function showTip(pt, clientX, clientY){
       `<dt>Source</dt><dd class="src"></dd></dl>`;
     tip.querySelector('.nm').textContent  = a[4];
     tip.querySelector('.ds').textContent  = [a[5], a[6]].filter(Boolean).join(' \u00b7 ');
-    tip.querySelector('.src').textContent = [a[7], a[8]].filter(Boolean).join(' ') || 'not recorded';
+    tip.querySelector('.src').textContent = sourceLabel(a) || 'not recorded';
   } else {
     const a0 = group[0];
     tip.innerHTML =
@@ -269,7 +275,7 @@ function showTip(pt, clientX, clientY){
     group.forEach((a, i) => {
       lis[i].querySelector('.nm2').textContent = a[4];
       lis[i].querySelector('.ds2').textContent =
-        [a[5], a[6], [a[7], a[8]].filter(Boolean).join(' ')].filter(Boolean).join(' \u00b7 ');
+        [a[5], a[6], sourceLabel(a)].filter(Boolean).join(' \u00b7 ');
     });
   }
 
