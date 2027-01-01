@@ -86,7 +86,7 @@ def verify_tables(directory):
     fields = sensitivity[0]
     primary = dict(zip(fields, sensitivity[1]))
     restored = dict(zip(fields, sensitivity[-1]))
-    for row, expected in ((primary, ("141", "83", "12")), (restored, ("152", "88", "15"))):
+    for row, expected in ((primary, ("141", "82", "12")), (restored, ("152", "87", "15"))):
         labels = ("weight_lowering_n", "weight_lowering_at_or_below_n",
                   "interventions_exceeding_five_points_n")
         if tuple(row[key] for key in labels) != expected:

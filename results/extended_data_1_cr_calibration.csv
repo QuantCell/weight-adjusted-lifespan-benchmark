@@ -30,6 +30,7 @@ Yu 2019,Female,31577953,Mus musculus,1,18.355,37.5435,2.0454099700354127,Benchma
 Mitchell 2016,Female,27304509,Mus musculus,4,33.155,28.57,1.014725149974049,Benchmark input
 Turturro 2002,Female,12403793,Mus musculus,1,23.51,37.77,1.606550404083369,Benchmark input
 Merry 1979,Female,513013,Rattus norvegicus,1,50.0,54.83,1.0966,Benchmark input
-Male median,Male,,Mus musculus and Rattus norvegicus,18 papers,,,0.66,Primary male coefficient
+Yamaza 2010,Male,20222901,Mus musculus,1,40.8,25.5639097744361,0.6265664160401005,Benchmark input
+Male median,Male,,Mus musculus and Rattus norvegicus,19 papers,,,0.64,Primary male coefficient
 Female median,Female,,Mus musculus and Rattus norvegicus,13 papers,,,1.01,Primary female coefficient
-Mixed/pooled operational value,Mixed/pooled,,,Not applicable,,,0.84,Primary for mixed/pooled arms
+Mixed/pooled operational value,Mixed/pooled,,,Not applicable,,,0.83,Primary for mixed/pooled arms

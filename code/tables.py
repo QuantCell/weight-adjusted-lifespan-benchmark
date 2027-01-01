@@ -410,14 +410,14 @@ def _sensitivity_row(label, experiments, male, female, mixed):
                                [a["lifespan_change_percent"] for a in positive])
     by_intervention = defaultdict(list)
     for a in experiments:
-        by_intervention[a["_group"]].append(cb.residual(a, male, female))
+        by_intervention[a["_group"]].append(cb.residual(a, male, female, beta_mixed=mixed))
     exceeding = sorted(name for name, residuals in by_intervention.items()
                        if statistics.mean(residuals) > 5)
     row = [label, male, female, mixed]
     for keep in (cb.is_weight_losing, cb.is_eligible):
         chosen = [a for a in experiments if keep(a)]
         n = len(chosen)
-        count = sum(cb.residual(a, male, female) <= 0 for a in chosen)
+        count = sum(cb.residual(a, male, female, beta_mixed=mixed) <= 0 for a in chosen)
         row.extend([n, count, 100 * count / n])
     return [*row, len(positive), correlation["pearson"], len(by_intervention),
             len(exceeding), "; ".join(exceeding)]

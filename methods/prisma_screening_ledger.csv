@@ -924,7 +924,7 @@ PubMed,20204498,20204498,,2010,,Excluded at title/abstract,challenge_survival,No
 PubMed,20206124,20206124,,2010,,Excluded at title/abstract,no_cr,Not sought,,
 PubMed,20209148,20209148,,2010,,Excluded at title/abstract,no_cr,Not sought,,
 PubMed,20219983,20219983,,2010,,Sought for retrieval,,Retrieved,Included,
-PubMed,20222901,20222901,,2010,,"Excluded at title/abstract, sought anyway",mechanistic,Not retrieved,,
+PubMed,20222901,20222901,,2010,,"Excluded at title/abstract, sought anyway",mechanistic,Retrieved,Included,
 PubMed,20231469,20231469,,2010,,Excluded at title/abstract,mechanistic,Not sought,,
 PubMed,20304770,20304770,,2010,,Sought for retrieval,,Retrieved,Excluded at full text,Differential attrition
 PubMed,20331443,20331443,,2010,,Excluded at title/abstract,not_primary,Not sought,,

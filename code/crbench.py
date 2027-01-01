@@ -291,7 +291,7 @@ def mixed_beta(beta_m: float, beta_f: float) -> float:
 SEX_LABELS = {"male": "male", "female": "female", "mixed": "mixed", "pooled": "mixed"}
 
 
-def beta_for(sex: str, beta_m: float, beta_f: float) -> float:
+def beta_for(sex: str, beta_m: float, beta_f: float, *, beta_mixed: float | None = None) -> float:
     """The coefficient for one arm's sex. An unrecognised label stops the run.
 
     This used to return the mixed/pooled coefficient for anything that was not exactly "Male"
@@ -310,7 +310,7 @@ def beta_for(sex: str, beta_m: float, beta_f: float) -> float:
         return beta_m
     if key == "female":
         return beta_f
-    return mixed_beta(beta_m, beta_f)
+    return mixed_beta(beta_m, beta_f) if beta_mixed is None else beta_mixed
 
 
 # ------------------------------------------------------------------ application sample
@@ -345,10 +345,10 @@ def is_eligible(arm) -> bool:
     return _num(L) and _num(W) and L > 0 and W < 0
 
 
-def residual(arm, beta_m: float, beta_f: float) -> float:
+def residual(arm, beta_m: float, beta_f: float, *, beta_mixed: float | None = None) -> float:
     """R = L - beta_s * max(0, -W). Weight gain contributes no predicted component."""
     L, W = float(arm["lifespan_change_percent"]), float(arm["weight_change_percent"])
-    return L - beta_for(arm["gender"], beta_m, beta_f) * max(0.0, -W)
+    return L - beta_for(arm["gender"], beta_m, beta_f, beta_mixed=beta_mixed) * max(0.0, -W)
 
 
 def classify(r: float) -> str:

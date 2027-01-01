@@ -14,7 +14,7 @@ python -B code/export_results.py data/benchmark.xlsx --output-dir ../reproduced/
 python -B code/reproduce_manuscript_figures.py data/benchmark.xlsx --output-dir ../reproduced/figures --dpi 600
 ```
 
-The deposited PNGs are the manuscript and appendix images. Font and graphics-library versions can affect fresh raster output. The reference render used Arial and Matplotlib 3.10.5, and regeneration was checked with Arial and Matplotlib 3.11.0.
+The deposited PNGs are the manuscript and appendix images. The reference render used Arial, Matplotlib 3.10.6 and FreeType 2.6.1. Font and graphics-library versions can affect fresh raster output.
 
 - [Data](data/DATA_DICTIONARY.md)
 - [Source tables](results/README.md)

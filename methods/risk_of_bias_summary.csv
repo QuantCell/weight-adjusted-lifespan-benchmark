@@ -1,5 +1,5 @@
 "Risk of bias - SYRCLE tool for animal studies, plus two benchmark-specific domains",,,,,,,,,,,,,,
-"D1–D10 are SYRCLE domains. B1 and B2 record the provenance of the lifespan and body-weight endpoints. See risk_of_bias_domain_detail.csv for the evidence and the Review status column for calibration eligibility.",,,,,,,,,,,,,,
+D1–D10 are SYRCLE domains. B1 and B2 record the provenance of the lifespan and body-weight endpoints. See risk_of_bias_domain_detail.csv for the evidence and the Review status column for calibration eligibility.,,,,,,,,,,,,,,
 PubMed ID,Study,Review status,D1,D2,D3,D4,D5,D6,D7,D8,D9,D10,B1,B2
 ,,,Sequence generation,Baseline characteristics,Allocation concealment,Random housing,Blinding of caregivers,Random outcome assessment,Blinding of outcome assessor,Incomplete outcome data,Selective outcome reporting,Other sources of bias,Lifespan endpoint provenance,Weight endpoint provenance
 7056998,Yu 1982,Included,Unclear,Low,Unclear,Unclear,High,Low,Unclear,Unclear,Low,Low,Low,High
@@ -27,6 +27,4 @@ PubMed ID,Study,Review status,D1,D2,D3,D4,D5,D6,D7,D8,D9,D10,B1,B2
 12403793,Turturro 2002,Included,Unclear,Low,Unclear,Low,High,Low,Low,Low,Low,Unclear,Low,Low
 16424282,Ikeno 2005,Included,Unclear,Low,Unclear,Unclear,High,Low,Low,Low,Low,Unclear,Low,Low
 513013,Merry 1979,Included,Unclear,Low,Unclear,Low,High,Low,Low,Low,Low,Unclear,Low,Low
-,,,low risk of bias,,,,,,,,,,,
-,,,high risk of bias,,,,,,,,,,,
-,,,"not reported, so not judgeable - under SYRCLE this is not a failing mark",,,,,,,,,,,
+20222901,Yamaza 2010,Included,Unclear,Low,Unclear,Unclear,High,Low,Unclear,Low,Low,Low,Low,High

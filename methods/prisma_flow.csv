@@ -16,23 +16,23 @@ SCREENING,,,
 Records excluded at title / abstract,2366,closed vocabulary; see the breakdown below,methods/prisma_screening_ledger.csv
 Reports sought for retrieval,122,,methods/prisma_screening_ledger.csv
 ...forwarded by the screen,111,passed title and abstract screening,methods/prisma_screening_ledger.csv
-...sought after abstract exclusion,9,"Eight were retrieved at screening.",methods/prisma_screening_ledger.csv
-Reports not retrieved,25,"no open route returned a paper. Listed on the 'Reports not retrieved' sheet with what was known of each study before the report was sought; their eligibility was never assessed, so none is counted among the exclusions",methods/prisma_screening_ledger.csv
-Reports assessed for eligibility,97,,methods/prisma_screening_ledger.csv
+...sought after abstract exclusion,9,All nine were retrieved. Eight were excluded after full-text assessment and one was included.,methods/prisma_screening_ledger.csv
+Reports not retrieved,24,"no open route returned a paper. Listed on the 'Reports not retrieved' sheet with what was known of each study before the report was sought; their eligibility was never assessed, so none is counted among the exclusions",methods/prisma_screening_ledger.csv
+Reports assessed for eligibility,98,,methods/prisma_screening_ledger.csv
 "Reports excluded, with reasons",74,see the breakdown below; itemised on 'Excluded Studies',methods/prisma_screening_ledger.csv
 INCLUDED,,,
-Studies included in the benchmark,23,,Baseline sheet
-Experiments included (publication × sex × dose),45,,Baseline sheet
+Studies included in the benchmark,24,,Baseline sheet
+Experiments included (publication × sex × dose),46,,Baseline sheet
 BY SOURCE - PRISMA 2020 keeps databases and other methods in separate columns,,,
 EXPERIMENTS EXCLUDED WITHIN INCLUDED PUBLICATIONS. Each publication is counted once.,,,
 "Flurkey 20819793: Male/Male/Female included, Female excluded",1,"counted once, as an included study",Baseline + Excluded Studies
 "Zhou 22509016: Male included, Male excluded",1,"counted once, as an included study",Baseline + Excluded Studies
 "Cameron 24764509: Male included, Female excluded",1,"counted once, as an included study",Baseline + Excluded Studies
 Identified by the PubMed query: reports sought,110,,methods/prisma_screening_ledger.csv
-Identified by the PubMed query: not retrieved,23,,methods/prisma_screening_ledger.csv
-Identified by the PubMed query: assessed,87,,methods/prisma_screening_ledger.csv
+Identified by the PubMed query: not retrieved,22,,methods/prisma_screening_ledger.csv
+Identified by the PubMed query: assessed,88,,methods/prisma_screening_ledger.csv
 "Identified by the PubMed query: excluded, with reasons",65,,methods/prisma_screening_ledger.csv
-Identified by the PubMed query: studies included,22,,Baseline sheet
+Identified by the PubMed query: studies included,23,,Baseline sheet
 Identified by the Europe PMC / OpenAlex sweep: reports sought,10,,methods/prisma_screening_ledger.csv
 Identified by the Europe PMC / OpenAlex sweep: not retrieved,2,,methods/prisma_screening_ledger.csv
 Identified by the Europe PMC / OpenAlex sweep: assessed,8,,methods/prisma_screening_ledger.csv
@@ -87,8 +87,8 @@ Modifier and diet-switch design,1,,
 Survival reported only from the switch age,1,,
 Weight data only in figure,1,,
 ,,,
-Screening checks against the calibration register,,,
-Baseline studies present in the search,10,,
-Baseline studies retained by screening,10,,
-Baseline studies missed by screening,0,,
-Excluded register studies also excluded by screening,7,,
+Screening checks against the pre-search register,,,
+Previously included studies present in the search,10,,
+Previously included studies retained by screening,10,,
+Previously included studies missed by screening,0,,
+Previously excluded studies also excluded by screening,7,,

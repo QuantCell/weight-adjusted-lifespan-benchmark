@@ -56,6 +56,7 @@ def calculator_data(workbook):
         "sourceSha256": cb.sha256(workbook),
         "betaM": round(beta_m, 4),
         "betaF": round(beta_f, 4),
+        "betaX": cb.beta_for("Mixed", beta_m, beta_f),
         "arms": [embed(a) for a in positive],
     }
 
