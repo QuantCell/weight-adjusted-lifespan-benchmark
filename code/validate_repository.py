@@ -11,6 +11,7 @@ import json
 import math
 import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -102,6 +103,75 @@ def verify_figures(directory):
             figure.verify()
 
 
+def verify_screening(workbook, flow, ledger):
+    final_abstract_exclusion = "Excluded at title/abstract"
+    forwarded = "Sought for retrieval"
+    reconsidered = "Excluded at title/abstract, sought anyway"
+    direct_retrieval = "Not screened at title/abstract"
+    full_text_exclusion = "Excluded at full text"
+    outcomes = {
+        "Not sought": {""},
+        "Not retrieved": {""},
+        "Retrieved": {"Included", full_text_exclusion},
+    }
+
+    record_ids = {row["record_id"] for row in ledger}
+    if "" in record_ids or len(record_ids) != len(ledger):
+        raise ValueError("The screening ledger contains missing or duplicate record IDs")
+
+    for row in ledger:
+        screen = row["title_abstract_decision"]
+        retrieval = row["report_retrieval_status"]
+        if (screen not in {final_abstract_exclusion, forwarded, reconsidered, direct_retrieval}
+                or (screen == final_abstract_exclusion) != (retrieval == "Not sought")
+                or row["eligibility_decision"] not in outcomes.get(retrieval, ())):
+            raise ValueError(f"Inconsistent screening decisions for record {row['record_id']}")
+
+    screening = Counter(row["title_abstract_decision"] for row in ledger)
+    retrieval = Counter(row["report_retrieval_status"] for row in ledger)
+    eligibility = Counter(row["eligibility_decision"] for row in ledger)
+    included = {row["pmid"] for row in ledger if row["eligibility_decision"] == "Included"}
+    baseline = workbook[cb.BASELINE_SHEET].values
+    pmid_column = next(baseline).index("pubmed_id")
+    calibration_pmids = [str(row[pmid_column]) for row in baseline if row[pmid_column] is not None]
+    if included != set(calibration_pmids) or len(included) != eligibility["Included"]:
+        raise ValueError("Included PubMed IDs in the screening ledger differ from Baseline")
+
+    reported = {row[0]: int(row[1]) for row in flow if row[1].isdigit()}
+    counts = {
+        "Records screened": len(ledger) - screening[direct_retrieval],
+        "Reports entering at the retrieval stage without title / abstract screening": screening[direct_retrieval],
+        "Records excluded at title / abstract": screening[final_abstract_exclusion],
+        "Reports sought for retrieval": retrieval["Retrieved"] + retrieval["Not retrieved"],
+        "...forwarded by the screen": screening[forwarded],
+        "...screened out but read anyway": screening[reconsidered],
+        "Reports not retrieved": retrieval["Not retrieved"],
+        "Reports assessed for eligibility": retrieval["Retrieved"],
+        "Reports excluded, with reasons": eligibility[full_text_exclusion],
+        "Studies included in the benchmark": eligibility["Included"],
+        "Experiments included (publication × sex × dose)": len(calibration_pmids),
+    }
+    for label, count in counts.items():
+        if reported.get(label) != count:
+            raise ValueError(f"PRISMA count differs for {label}: {reported.get(label)}, expected {count}")
+
+    for section, decision_field, disposition, reason_field in (
+        ("Title / abstract exclusion reasons", "title_abstract_decision",
+         final_abstract_exclusion, "title_abstract_reason"),
+        ("Full-text exclusion reasons", "eligibility_decision",
+         full_text_exclusion, "primary_exclusion_reason"),
+    ):
+        start = next(index for index, row in enumerate(flow) if row[0] == section)
+        expected = {}
+        for label, count, *_ in flow[start + 1:]:
+            if not label:
+                break
+            expected[label] = int(count)
+        observed = Counter(row[reason_field] for row in ledger if row[decision_field] == disposition)
+        if expected != observed:
+            raise ValueError(f"Screening ledger disagrees with PRISMA: {section}")
+
+
 def verify_inputs():
     workbook = cb.load(WORKBOOK)
     methods = ROOT / "methods"
@@ -109,9 +179,9 @@ def verify_inputs():
             for row in workbook["PRISMA flow"].values]
     if flow != read_csv(methods / "prisma_flow.csv"):
         raise ValueError("The deposited PRISMA flow differs from the workbook")
-    ledger = read_csv(methods / "prisma_screening_ledger.csv")
-    if len(ledger) - 1 != 2488:
-        raise ValueError("Final screening ledger count differs from the PRISMA records")
+    with (methods / "prisma_screening_ledger.csv").open(newline="", encoding="utf-8") as handle:
+        ledger = list(csv.DictReader(handle))
+    verify_screening(workbook, flow, ledger)
     html = (ROOT / "residual_calculator.html").read_text(encoding="utf-8")
     embedded = BLOCK.search(html)
     if not embedded or json.loads(embedded[1]) != calculator_data(WORKBOOK):
