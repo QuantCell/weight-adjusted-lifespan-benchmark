@@ -135,7 +135,7 @@ PubMed,3451683,3451683,,1987,,Excluded at title/abstract,no_survival,Not sought,
 PubMed,3455745,3455745,,1986,,Excluded at title/abstract,challenge_survival,Not sought,,
 PubMed,3461453,3461453,,1986,,Excluded at title/abstract,disease_model,Not sought,,
 PubMed,3556454,3556454,,1986,,Excluded at title/abstract,mechanistic,Not sought,,
-Other database (OpenAlex),3559752,3559752,,1987,,Sought for retrieval,,Not retrieved,,
+Other database (OpenAlex),3559752,3559752,,1987,,Sought for retrieval,,Retrieved,Included,
 PubMed,3593092,3593092,,1986,,Excluded at title/abstract,no_survival,Not sought,,
 PubMed,3598093,3598093,,1987,,Excluded at title/abstract,mechanistic,Not sought,,
 PubMed,3598714,3598714,,1987,,Excluded at title/abstract,nutrient_specific,Not sought,,
@@ -152,8 +152,8 @@ PubMed,3994160,3994160,,1985,,Excluded at title/abstract,no_survival,Not sought,
 PubMed,4033062,4033062,,1985,,Excluded at title/abstract,no_survival,Not sought,,
 PubMed,4033063,4033063,,1985,,Excluded at title/abstract,no_survival,Not sought,,
 PubMed,4045569,4045569,,1985,,Sought for retrieval,,Not retrieved,,
-PubMed,4055572,4055572,,1985,,Excluded at title/abstract,no_cr,Not sought,,
-PubMed,4056321,4056321,,1985,,Sought for retrieval,,Retrieved,Excluded at full text,No body-weight contrast
+PubMed,4055572,4055572,,1985,,"Excluded at title/abstract, sought anyway",no_cr,Retrieved,Excluded at full text,Differential attrition
+PubMed,4056321,4056321,,1985,,Sought for retrieval,,Retrieved,Included,
 PubMed,4062812,4062812,,1985,,Excluded at title/abstract,not_primary,Not sought,,
 PubMed,4074024,4074024,,1985,,Excluded at title/abstract,no_continuous_cr,Not sought,,
 PubMed,4087942,4087942,,1985,,Excluded at title/abstract,not_rodent,Not sought,,
@@ -301,7 +301,7 @@ PubMed,9088917,9088917,,1997,,Excluded at title/abstract,not_primary,Not sought,
 PubMed,9097912,9097912,,1997,,Excluded at title/abstract,mechanistic,Not sought,,
 PubMed,9122244,9122244,,1997,,Excluded at title/abstract,challenge_survival,Not sought,,
 PubMed,9165299,9165299,,1997,,Excluded at title/abstract,mechanistic,Not sought,,
-PubMed,9177588,9177588,,1997,,Sought for retrieval,,Not retrieved,,
+PubMed,9177588,9177588,,1997,,Sought for retrieval,,Retrieved,Excluded at full text,No body-weight contrast
 PubMed,9181672,9181672,,1997,,Excluded at title/abstract,mechanistic,Not sought,,
 PubMed,9183440,9183440,,1997,,Excluded at title/abstract,not_rodent,Not sought,,
 PubMed,9214592,9214592,,1997,,Excluded at title/abstract,mechanistic,Not sought,,
@@ -529,7 +529,7 @@ PubMed,14999024,14999024,,2004,,Excluded at title/abstract,no_cr,Not sought,,
 PubMed,15036389,15036389,,2004,,Excluded at title/abstract,mechanistic,Not sought,,
 PubMed,15039484,15039484,,2004,,Excluded at title/abstract,mechanistic,Not sought,,
 PubMed,15044709,15044709,,2004,,Sought for retrieval,,Retrieved,Excluded at full text,Comparator not ad libitum
-PubMed,15059645,15059645,,2004,,Sought for retrieval,,Not retrieved,,
+PubMed,15059645,15059645,,2004,,Sought for retrieval,,Retrieved,Excluded at full text,Comparator not ad libitum
 PubMed,15119525,15119525,,2002,,Excluded at title/abstract,not_primary,Not sought,,
 PubMed,15123338,15123338,,2004,,Excluded at title/abstract,mechanistic,Not sought,,
 PubMed,15123339,15123339,,2004,,Excluded at title/abstract,mechanistic,Not sought,,
@@ -727,7 +727,7 @@ PubMed,17885006,17885006,,2007,,Excluded at title/abstract,no_lifetime,Not sough
 PubMed,17902036,17902036,,2008,,Excluded at title/abstract,mechanistic,Not sought,,
 PubMed,17904602,17904602,,2007,,Excluded at title/abstract,challenge_survival,Not sought,,
 PubMed,17915019,17915019,,2007,,Excluded at title/abstract,mechanistic,Not sought,,
-PubMed,17921417,17921417,,2007,,Excluded at title/abstract,mechanistic,Not sought,,
+PubMed,17921417,17921417,,2007,,"Excluded at title/abstract, sought anyway",mechanistic,Retrieved,Included,
 PubMed,17932783,17932783,,2008,,Excluded at title/abstract,mechanistic,Not sought,,
 PubMed,17941969,17941969,,2007,,Excluded at title/abstract,not_primary,Not sought,,
 PubMed,17947508,17947508,,2008,,Excluded at title/abstract,mechanistic,Not sought,,
@@ -1719,7 +1719,7 @@ PubMed,34350248,34350248,,2021,,Excluded at title/abstract,no_survival,Not sough
 PubMed,34407415,34407415,,2021,,Excluded at title/abstract,no_continuous_cr,Not sought,,
 PubMed,34416335,34416335,,2021,,Excluded at title/abstract,mechanistic,Not sought,,
 PubMed,34454844,34454844,,2021,,Excluded at title/abstract,challenge_survival,Not sought,,
-PubMed,34493691,34493691,,2021,,Sought for retrieval,,Retrieved,Excluded at full text,Nonstandard comparator / design
+PubMed,34493691,34493691,,2021,,Sought for retrieval,,Retrieved,Excluded at full text,Weight and survival cohort linkage unverified
 PubMed,34557073,34557073,,2021,,Excluded at title/abstract,mechanistic,Not sought,,
 PubMed,34579167,34579167,,2021,,Sought for retrieval,,Retrieved,Excluded at full text,No lifespan endpoint reported
 PubMed,34587168,34587168,,2021,,Excluded at title/abstract,mechanistic,Not sought,,
@@ -1980,7 +1980,7 @@ PubMed,41040360,41040360,,2025,,Excluded at title/abstract,mechanistic,Not sough
 PubMed,41057629,41057629,,2025,,Excluded at title/abstract,no_cr,Not sought,,
 PubMed,41058239,41058239,,2025,,Excluded at title/abstract,challenge_survival,Not sought,,
 PubMed,41102214,41102214,,2025,,Excluded at title/abstract,nutrient_specific,Not sought,,
-PubMed,41116750,41116750,,2025,,Sought for retrieval,,Retrieved,Excluded at full text,Lifespan not reported by sex
+PubMed,41116750,41116750,,2025,,Sought for retrieval,,Retrieved,Excluded at full text,No body-weight contrast
 PubMed,41133872,41133872,,2025,,Excluded at title/abstract,not_primary,Not sought,,
 PubMed,41168880,41168880,,2026,,Excluded at title/abstract,no_cr,Not sought,,
 PubMed,41180084,41180084,,2025,,Excluded at title/abstract,not_rodent,Not sought,,

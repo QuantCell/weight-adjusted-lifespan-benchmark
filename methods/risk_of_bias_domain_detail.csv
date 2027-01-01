@@ -311,3 +311,39 @@ PubMed ID,Study,Review status,Domain,Domain name,Bias type,Judgement,Supporting 
 20222901,Yamaza 2010,Included,D10,Other sources of bias,other,Low,The benchmark uses only the contemporaneous wild-type comparison. The Foxo3 study used a separate breeding colony with different starting group sizes and survival data.
 20222901,Yamaza 2010,Included,B1,Lifespan endpoint provenance,benchmark-specific,Low,Table 3 reports median survival of 133 weeks for ad libitum and 167 weeks for caloric restriction in the wild-type males. The longevity study followed animals until spontaneous death.
 20222901,Yamaza 2010,Included,B2,Weight endpoint provenance,benchmark-specific,High,"Figure 1A, longevity cohort. The solid and dashed black lines are wild-type ad libitum and restricted males. The largest proportional difference before the ad libitum peak is at about 17.1 months, 37.92 g ad libitum versus 22.44 g restricted (−40.8%), read from the PDF vector curves."
+4056321,Yu 1985,Included,D1,Sequence generation,selection,Unclear,The method for generating the diet allocation sequence is not reported.
+4056321,Yu 1985,Included,D2,Baseline characteristics,selection,Low,"Diet groups were matched for sex, genetic background and age at the start of each comparison."
+4056321,Yu 1985,Included,D3,Allocation concealment,selection,Unclear,Allocation concealment is not reported.
+4056321,Yu 1985,Included,D4,Random housing,performance,Unclear,Random cage allocation or placement is not reported.
+4056321,Yu 1985,Included,D5,Blinding of caregivers,performance,High,Caregivers dispensed weighed rations and knew the treatment allocation.
+4056321,Yu 1985,Included,D6,Random outcome assessment,detection,Low,Survival and body weight were assessed within the longevity groups.
+4056321,Yu 1985,Included,D7,Blinding of outcome assessor,detection,Unclear,Masking of outcome assessors is not reported.
+4056321,Yu 1985,Included,D8,Incomplete outcome data,attrition,Unclear,The report gives starting numbers and survival results. Detailed accounting of censoring is not reported.
+4056321,Yu 1985,Included,D9,Selective outcome reporting,reporting,Low,The report provides survival and body weight for each comparison used for calibration.
+4056321,Yu 1985,Included,D10,Other sources of bias,other,Low,The survival study started with 40 male Fischer 344 rats per group. The authors’ earlier cohort account identifies these groups as a separate experiment from the larger Yu et al. 1982 cohort.
+4056321,Yu 1985,Included,B1,Lifespan endpoint provenance,benchmark-specific,Low,"Table 3 gives median lifespans of 701 days in Group 1 (ad libitum), 1,057 days in Group 2 (restriction from 6 weeks) and 941 days in Group 4 (restriction from 6 months)."
+4056321,Yu 1985,Included,B2,Weight endpoint provenance,benchmark-specific,High,"Figure 2 shows mean body weight in the same cohorts. At about day 560, before or at the ad libitum weight peak, Group 1 weighed approximately 563 g and Groups 2 and 4 weighed approximately 295 g and 309 g, respectively."
+17921417,McCarter 2007,Included,D1,Sequence generation,selection,Unclear,The method for generating the diet allocation sequence is not reported.
+17921417,McCarter 2007,Included,D2,Baseline characteristics,selection,Low,"Diet groups were matched for sex, genetic background and age at the start of each comparison."
+17921417,McCarter 2007,Included,D3,Allocation concealment,selection,Unclear,Allocation concealment is not reported.
+17921417,McCarter 2007,Included,D4,Random housing,performance,Unclear,Random cage allocation or placement is not reported.
+17921417,McCarter 2007,Included,D5,Blinding of caregivers,performance,High,Caregivers dispensed weighed rations and knew the treatment allocation.
+17921417,McCarter 2007,Included,D6,Random outcome assessment,detection,Low,Survival and body weight were assessed within the longevity groups.
+17921417,McCarter 2007,Included,D7,Blinding of outcome assessor,detection,Unclear,Masking of outcome assessors is not reported.
+17921417,McCarter 2007,Included,D8,Incomplete outcome data,attrition,Unclear,The report gives starting numbers and survival results. Detailed accounting of censoring is not reported.
+17921417,McCarter 2007,Included,D9,Selective outcome reporting,reporting,Low,The report provides survival and body weight for each comparison used for calibration.
+17921417,McCarter 2007,Included,D10,Other sources of bias,other,Low,Analysis uses only the two nontransgenic groups.
+17921417,McCarter 2007,Included,B1,Lifespan endpoint provenance,benchmark-specific,Low,"Figure 15 and the survival results give median lifespans of 937 days for nontransgenic ad libitum controls and 1,164 days for the corresponding restricted mice."
+17921417,McCarter 2007,Included,B2,Weight endpoint provenance,benchmark-specific,High,"Figure 1 shows mean body weights in the same nontransgenic groups. At approximately 44–45 weeks of age, before the ad libitum peak, the groups weighed about 29.7 and 19.1 g, respectively."
+3559752,Harrison and Archer 1987,Included,D1,Sequence generation,selection,Unclear,The method for generating the diet allocation sequence is not reported.
+3559752,Harrison and Archer 1987,Included,D2,Baseline characteristics,selection,Low,"Diet groups were matched for sex, genetic background and age at the start of each comparison."
+3559752,Harrison and Archer 1987,Included,D3,Allocation concealment,selection,Unclear,Allocation concealment is not reported.
+3559752,Harrison and Archer 1987,Included,D4,Random housing,performance,Unclear,Random cage allocation or placement is not reported.
+3559752,Harrison and Archer 1987,Included,D5,Blinding of caregivers,performance,High,Caregivers dispensed weighed rations and knew the treatment allocation.
+3559752,Harrison and Archer 1987,Included,D6,Random outcome assessment,detection,Low,Survival and body weight were assessed within the longevity groups.
+3559752,Harrison and Archer 1987,Included,D7,Blinding of outcome assessor,detection,Unclear,Masking of outcome assessors is not reported.
+3559752,Harrison and Archer 1987,Included,D8,Incomplete outcome data,attrition,Unclear,The report gives starting numbers and survival results. Detailed accounting of censoring is not reported.
+3559752,Harrison and Archer 1987,Included,D9,Selective outcome reporting,reporting,Low,The report provides survival and body weight for each comparison used for calibration.
+3559752,Harrison and Archer 1987,Included,D10,Other sources of bias,other,Unclear,"The longest-lived restricted hybrid resumed ad libitum feeding at day 1,541, after the median and adult weight measurements used here."
+3559752,Harrison and Archer 1987,Included,B1,Lifespan endpoint provenance,benchmark-specific,Low,"Table 1 gives median lifespans in days. Normal B6CBAF1 mice lived 985 days with ad libitum feeding and 1,191 days with restriction. Normal B6 +/+ mice lived 878 and 591 days, respectively."
+3559752,Harrison and Archer 1987,Included,B2,Weight endpoint provenance,benchmark-specific,Low,"Table 2 reports adult mean body weights of 39.1 g in the ad libitum group and 24.9 g in the restricted group at matched ages 294–389 days. The methods link these measurements and survival to the same cohort. Table 3 reports adult mean body weights of 33.3 g in the ad libitum group and 22.5 g in the restricted group within the same 260–373-day age range. The older measurements are from selected survivors, and the B6 restricted median lifespan of 591 days is within the older window."

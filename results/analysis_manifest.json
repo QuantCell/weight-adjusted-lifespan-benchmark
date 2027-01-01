@@ -3,11 +3,11 @@
   "bootstrap_seed": 20260722,
   "coefficients": {
     "female": 1.01,
-    "male": 0.64,
-    "mixed_pooled": 0.83
+    "male": 0.66,
+    "mixed_pooled": 0.84
   },
   "generated_tables": {
-    "extended_data_1_cr_calibration.csv": 35,
+    "extended_data_1_cr_calibration.csv": 38,
     "extended_data_2_bootstrap.csv": 4,
     "extended_data_3_headline_sensitivity.csv": 5,
     "extended_data_4_selected_interventions.csv": 16,
@@ -17,6 +17,6 @@
     "interventions_by_replication.csv": 42,
     "itp_sex_residuals.csv": 12
   },
-  "source_sha256": "51ed81fd143da6bf4d014aa8844016333731c9a23275f55e126cd2e98b3f4f97",
+  "source_sha256": "6a9242bc3c3c0ba6078a1ca685f8911607fc0a95c2fe1b0d914dce3a1a2bb4cd",
   "source_workbook": "benchmark.xlsx"
 }

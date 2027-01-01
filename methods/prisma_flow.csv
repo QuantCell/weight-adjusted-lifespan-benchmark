@@ -13,31 +13,33 @@ Records marked ineligible by automation tools,1055,"no restriction, lifespan and
 Records screened,2486,"2047 from PubMed, 1 from other methods and 438 from the second-database sweep, at title and abstract, single reviewer",methods/prisma_screening_ledger.csv
 Reports entering at the retrieval stage without title / abstract screening,2,"reached by citation chasing on the included reports, so the report was read rather than an abstract screened",methods/prisma_screening_ledger.csv
 SCREENING,,,
-Records excluded at title / abstract,2366,closed vocabulary; see the breakdown below,methods/prisma_screening_ledger.csv
-Reports sought for retrieval,122,,methods/prisma_screening_ledger.csv
+Records excluded at title / abstract,2364,closed vocabulary; see the breakdown below,methods/prisma_screening_ledger.csv
+Reports sought for retrieval,124,,methods/prisma_screening_ledger.csv
 ...forwarded by the screen,111,passed title and abstract screening,methods/prisma_screening_ledger.csv
-...sought after abstract exclusion,9,All nine were retrieved. Eight were excluded after full-text assessment and one was included.,methods/prisma_screening_ledger.csv
-Reports not retrieved,24,"no open route returned a paper. Listed on the 'Reports not retrieved' sheet with what was known of each study before the report was sought; their eligibility was never assessed, so none is counted among the exclusions",methods/prisma_screening_ledger.csv
-Reports assessed for eligibility,98,,methods/prisma_screening_ledger.csv
-"Reports excluded, with reasons",74,see the breakdown below; itemised on 'Excluded Studies',methods/prisma_screening_ledger.csv
+...sought after abstract exclusion,11,All eleven reports were retrieved. Nine were excluded after full-text assessment and two were included.,methods/prisma_screening_ledger.csv
+Reports not retrieved,21,"no open route returned a paper. Listed on the 'Reports not retrieved' sheet with what was known of each study before the report was sought; their eligibility was never assessed, so none is counted among the exclusions",methods/prisma_screening_ledger.csv
+Reports assessed for eligibility,103,,methods/prisma_screening_ledger.csv
+"Reports excluded, with reasons",76,see the breakdown below; itemised on 'Excluded Studies',methods/prisma_screening_ledger.csv
 INCLUDED,,,
-Studies included in the benchmark,24,,Baseline sheet
-Experiments included (publication × sex × dose),46,,Baseline sheet
+Studies included in the benchmark,27,,Baseline sheet
+Experiments included (publication × sex × dose),51,,Baseline sheet
 BY SOURCE - PRISMA 2020 keeps databases and other methods in separate columns,,,
 EXPERIMENTS EXCLUDED WITHIN INCLUDED PUBLICATIONS. Each publication is counted once.,,,
 "Flurkey 20819793: Male/Male/Female included, Female excluded",1,"counted once, as an included study",Baseline + Excluded Studies
 "Zhou 22509016: Male included, Male excluded",1,"counted once, as an included study",Baseline + Excluded Studies
 "Cameron 24764509: Male included, Female excluded",1,"counted once, as an included study",Baseline + Excluded Studies
-Identified by the PubMed query: reports sought,110,,methods/prisma_screening_ledger.csv
-Identified by the PubMed query: not retrieved,22,,methods/prisma_screening_ledger.csv
-Identified by the PubMed query: assessed,88,,methods/prisma_screening_ledger.csv
-"Identified by the PubMed query: excluded, with reasons",65,,methods/prisma_screening_ledger.csv
-Identified by the PubMed query: studies included,23,,Baseline sheet
+"Yu 1985: two male comparisons included, early-only restriction excluded",1,"counted once, as an included study",Baseline + Excluded Studies
+"Harrison and Archer 1987: two normal male comparisons included, obese mutant excluded",1,"counted once, as an included study",Baseline + Excluded Studies
+Identified by the PubMed query: reports sought,112,,methods/prisma_screening_ledger.csv
+Identified by the PubMed query: not retrieved,20,,methods/prisma_screening_ledger.csv
+Identified by the PubMed query: assessed,92,,methods/prisma_screening_ledger.csv
+"Identified by the PubMed query: excluded, with reasons",67,,methods/prisma_screening_ledger.csv
+Identified by the PubMed query: studies included,25,,Baseline sheet
 Identified by the Europe PMC / OpenAlex sweep: reports sought,10,,methods/prisma_screening_ledger.csv
-Identified by the Europe PMC / OpenAlex sweep: not retrieved,2,,methods/prisma_screening_ledger.csv
-Identified by the Europe PMC / OpenAlex sweep: assessed,8,,methods/prisma_screening_ledger.csv
+Identified by the Europe PMC / OpenAlex sweep: not retrieved,1,,methods/prisma_screening_ledger.csv
+Identified by the Europe PMC / OpenAlex sweep: assessed,9,,methods/prisma_screening_ledger.csv
 "Identified by the Europe PMC / OpenAlex sweep: excluded, with reasons",8,,methods/prisma_screening_ledger.csv
-Identified by the Europe PMC / OpenAlex sweep: studies included,0,,Baseline sheet
+Identified by the Europe PMC / OpenAlex sweep: studies included,1,,Baseline sheet
 Identified by citation checking: reports sought,2,,methods/prisma_screening_ledger.csv
 Identified by citation checking: not retrieved,0,,methods/prisma_screening_ledger.csv
 Identified by citation checking: assessed,2,,methods/prisma_screening_ledger.csv
@@ -45,8 +47,8 @@ Identified by citation checking: assessed,2,,methods/prisma_screening_ledger.csv
 Identified by citation checking: studies included,1,,Baseline sheet
 ,,,
 Title / abstract exclusion reasons,,,
-mechanistic,819,,
-no_cr,280,,
+mechanistic,818,,
+no_cr,279,,
 challenge_survival,197,,
 screened_out_at_title_abstract,197,,
 grey_literature,183,,
@@ -64,13 +66,13 @@ in_vitro,3,,
 Duplicate / overlapping cohorts,1,,
 ,,,
 Full-text exclusion reasons,,,
-Comparator not ad libitum,14,,
-Nonstandard comparator / design,9,,
-No body-weight contrast,7,,
+Comparator not ad libitum,15,,
+Nonstandard comparator / design,8,,
+No body-weight contrast,8,,
 Incomplete lifespan follow-up,5,,
 No lifespan endpoint reported,5,,
 Population not comparable,5,,
-Differential attrition,4,,
+Differential attrition,5,,
 Endpoint harmonization,4,,
 Caloric restriction confounded with feeding schedule,2,,
 Duplicate / overlapping cohorts,2,,
@@ -82,7 +84,7 @@ Weight time points not comparable,2,,
 Endpoint only in an unobtainable supplement,1,,
 Endpoint only in an unobtainable supplement; sex of the lifespan cohort not reported,1,,
 Housing confound,1,,
-Lifespan not reported by sex,1,,
+Weight and survival cohort linkage unverified,1,,
 Modifier and diet-switch design,1,,
 Survival reported only from the switch age,1,,
 Weight data only in figure,1,,

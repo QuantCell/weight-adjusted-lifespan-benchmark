@@ -716,7 +716,8 @@ def figure_calibration(ratios, order, beta_m, beta_f, stem, dpi, label_map):
         x_lo = min(0.30, lo_v - pad)
         x_hi = max(1.50, hi_v + pad)
         ax.set_xlim(x_lo, x_hi)
-        ax.set_xticks(np.arange(0.4, x_hi + 1e-9, 0.2))
+        first_tick = min(0.4, 0.2 * math.ceil(x_lo / 0.2))
+        ax.set_xticks(np.arange(first_tick, x_hi + 1e-9, 0.2))
         assert lo_v >= x_lo and hi_v <= x_hi, "a calibration ratio falls outside the axis"
         ax.set_xlabel("Lifespan gain per 1% body-weight loss")
         ax.grid(axis="x", color="#b0b0b0", alpha=0.30, linewidth=0.8)
