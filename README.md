@@ -21,4 +21,4 @@ The deposited PNGs are the manuscript and appendix images. Font and graphics-lib
 - [Search and appraisal records](methods/README.md)
 - [Citation](CITATION.cff) and [licences](LICENSE)
 
-For the calculator, open `residual_calculator.html` in a browser.
+[Open the live calculator](https://quantcell.github.io/weight-adjusted-lifespan-benchmark/residual_calculator.html).
