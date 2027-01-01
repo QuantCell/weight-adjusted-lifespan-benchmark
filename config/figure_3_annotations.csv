@@ -1,0 +1,3 @@
+order,intervention,sex,dosage_pattern,label,text_x,text_y
+1,Rapamycin,Female,14 ppm,Rapamycin 14 ppm (F),3.2,31.0
+2,Rapamycin,Female,42 ppm,Rapamycin 42 ppm (F),15.5,41.0

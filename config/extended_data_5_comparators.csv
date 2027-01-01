@@ -1,0 +1,14 @@
+order,intervention,sex,pubmed_id,summary
+1,Intermittent fasting (1 day/week),Female,39385029,
+2,Intermittent fasting (2 days/week),Female,39385029,
+3,Every-other-day feeding,Male,2402168,study median
+4,8 h time-restricted feeding,Male,42230994,
+5,8 h time-restricted feeding,Female,42230994,
+6,12 h time-restricted feeding,Male,42230994,
+7,12 h time-restricted feeding,Female,42230994,
+8,4 h time-restricted feeding (light phase),Female,37437544,
+9,8 h time-restricted feeding (light phase),Female,37437544,
+10,Methionine restriction (80%),Male,8001743,
+11,Methionine restriction (80%),Male,8429371,
+12,Isoleucine restriction,Male,37939658,
+13,Isoleucine restriction,Female,37939658,

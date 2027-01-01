@@ -1,0 +1,35 @@
+publication,sex,pubmed_id,species,contributing_arms,median_weight_loss_percent,median_lifespan_change_percent,paper_level_ratio,role
+Yu 1982,Male,7056998,Rattus norvegicus,1,48.6,40.7,0.8374485596707819,Benchmark input
+Sheldon 1995,Male,7501958,Mus musculus,1,40.8,36.0,0.8823529411764707,Benchmark input
+Richardson 2016,Male,26695614,Rattus norvegicus,2,41.0,17.15,0.41902173913043483,Benchmark input
+Forster 2003,Male,12586746,Mus musculus,3,41.0,24.0,0.5769230769230769,Benchmark input
+Flurkey 2010,Male,20819793,Mus musculus,2,48.4,35.0,0.7222222222222223,Benchmark input
+Mitchell 2019,Male,30197301,Mus musculus,2,41.0,30.25,0.7393951296150825,Benchmark input
+Bonkowski 2006,Male,16682650,Mus musculus,1,24.92,18.81,0.7548154093097912,Benchmark input
+Sun 2013,Male,24175087,Mus musculus,1,14.44,26.42,1.829639889196676,Benchmark input
+Chiba 2014,Male,24682105,Mus musculus,1,30.09,20.3,0.6746427384513127,Benchmark input
+Shimokawa 2015,Male,25808402,Mus musculus,1,37.79,18.41,0.4871659169092353,Benchmark input
+Pak 2021,Male,34663973,Mus musculus,1,26.26,20.24,0.7707539984767706,Benchmark input
+Yu 2019,Male,31577953,Mus musculus,1,30.1395,19.2835,0.6398082250866802,Benchmark input
+Mitchell 2016,Male,27304509,Mus musculus,4,30.915,17.26,0.5849397559106719,Benchmark input
+Cameron 2012,Male,24764509,Mus musculus,1,50.82,25.93,0.5102321920503738,Benchmark input
+Zhou 2012,Male,22509016,Mus musculus,1,35.2,20.47,0.5815340909090908,Benchmark input
+Sell 2000,Male,10627289,Mus musculus,1,31.71,23.52,0.7417218543046358,Benchmark input
+Turturro 2002,Male,12403793,Mus musculus,1,42.51,18.52,0.435662197130087,Benchmark input
+Ikeno 2005,Male,16424282,Mus musculus,2,43.36,18.97,0.4559986928104576,Benchmark input
+Di Francesco 2024,Female,39385029,Mus musculus,2,31.3,27.25,0.8750188285730838,Benchmark input
+Sheldon 1995,Female,7501958,Mus musculus,1,40.3,36.0,0.8933002481389579,Benchmark input
+Duregon 2023,Female,37437544,Mus musculus,2,7.5,4.5,0.5991071428571428,Benchmark input
+Flurkey 2010,Female,20819793,Mus musculus,1,48.8,39.8,0.8155737704918032,Benchmark input
+Harper 2010,Female,20219983,Mus musculus,1,28.6,35.0,1.2237762237762237,Benchmark input
+Bonkowski 2006,Female,16682650,Mus musculus,1,43.51,28.01,0.6437600551597334,Benchmark input
+Sun 2013,Female,24175087,Mus musculus,1,14.83,13.49,0.9096426163182738,Benchmark input
+Chiba 2014,Female,24682105,Mus musculus,1,26.2,36.0,1.3740458015267176,Benchmark input
+Deepa 2018,Female,29696791,Mus musculus,1,33.98,35.64,1.0488522660388464,Benchmark input
+Yu 2019,Female,31577953,Mus musculus,1,18.355,37.5435,2.0454099700354127,Benchmark input
+Mitchell 2016,Female,27304509,Mus musculus,4,33.155,28.57,1.014725149974049,Benchmark input
+Turturro 2002,Female,12403793,Mus musculus,1,23.51,37.77,1.606550404083369,Benchmark input
+Merry 1979,Female,513013,Rattus norvegicus,1,50.0,54.83,1.0966,Benchmark input
+Male median,Male,,Mus musculus and Rattus norvegicus,18 papers,,,0.66,Primary male coefficient
+Female median,Female,,Mus musculus and Rattus norvegicus,13 papers,,,1.01,Primary female coefficient
+Mixed/pooled operational value,Mixed/pooled,,,Not applicable,,,0.84,Primary for mixed/pooled arms

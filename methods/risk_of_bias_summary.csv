@@ -1,0 +1,32 @@
+"Risk of bias - SYRCLE tool for animal studies, plus two benchmark-specific domains",,,,,,,,,,,,,,
+"D1–D10 are SYRCLE domains. B1 and B2 record the provenance of the lifespan and body-weight endpoints. See risk_of_bias_domain_detail.csv for the evidence and the Review status column for calibration eligibility.",,,,,,,,,,,,,,
+PubMed ID,Study,Review status,D1,D2,D3,D4,D5,D6,D7,D8,D9,D10,B1,B2
+,,,Sequence generation,Baseline characteristics,Allocation concealment,Random housing,Blinding of caregivers,Random outcome assessment,Blinding of outcome assessor,Incomplete outcome data,Selective outcome reporting,Other sources of bias,Lifespan endpoint provenance,Weight endpoint provenance
+7056998,Yu 1982,Included,Unclear,Low,Unclear,Unclear,High,Low,Unclear,Unclear,Low,Low,Low,High
+7501958,Sheldon 1995,Included,Unclear,Low,Unclear,Unclear,High,Low,Unclear,Low,Low,Low,Low,Low
+12586746,Forster 2003,Included,Unclear,Low,Unclear,Unclear,High,Low,Unclear,Low,Low,Low,Low,High
+20219983,Harper 2010,Included,Unclear,Low,Unclear,Unclear,High,Low,Unclear,Low,Low,Unclear,Low,High
+20819793,Flurkey 2010 (ITP),Included,Unclear,Low,Unclear,Unclear,High,Low,Low,Low,Low,Low,Low,High
+26695614,Richardson 2016,Included,Unclear,Low,Unclear,Unclear,High,Low,Low,Low,Low,Low,Low,High
+27304509,Mitchell 2016,Included,Unclear,Low,Unclear,Unclear,High,Low,Low,Low,Low,Low,Low,Low
+30197301,Mitchell 2019,Included,Unclear,Low,Unclear,Unclear,High,Low,Low,Low,Low,Low,Low,High
+37437544,Duregon 2023,Included,Unclear,Low,Unclear,Unclear,High,Low,Low,Low,Low,Low,Low,High
+39385029,Di Francesco 2024,Included,Unclear,Low,Unclear,Low,High,Low,Unclear,Low,Low,Low,Low,Low
+16682650,Bonkowski 2006,Included,Unclear,Low,Unclear,Unclear,High,Low,Unclear,Low,Low,Unclear,Low,High
+24175087,Sun 2013,Included,Unclear,Low,Unclear,Unclear,High,Low,Unclear,Unclear,Low,Unclear,High,High
+24682105,Chiba 2014,Included,Unclear,Low,Unclear,Unclear,High,Low,Unclear,Low,Low,Unclear,Low,High
+25808402,Shimokawa 2015,Included,Unclear,Low,Unclear,Unclear,High,Low,Unclear,Unclear,Unclear,Unclear,High,High
+24764509,Cameron 2014,Included,Unclear,Low,Unclear,Unclear,High,Low,Unclear,Low,Low,Low,Low,High
+8073218,Thurman 1994,Excluded - Weight time points not comparable,Unclear,Low,Unclear,Low,High,Low,Unclear,Unclear,Low,Low,Low,High
+20304770,Smith 2010,Excluded - Differential attrition,Unclear,Low,Unclear,Low,High,Low,Unclear,Low,Low,Low,High,High
+22509016,Zhou 2012,Included,Unclear,Low,Unclear,Low,High,Low,Unclear,Unclear,Low,Low,High,High
+29696791,Deepa 2018,Included,Unclear,Low,Unclear,Unclear,High,Low,Unclear,Unclear,Low,Low,Low,High
+31577953,Yu 2019,Included,Unclear,Low,Unclear,Unclear,High,Low,Unclear,Low,Low,Low,Low,High
+34663973,Pak 2021,Included,Unclear,Low,Unclear,Unclear,High,Low,High,Low,Low,Low,Low,High
+10627289,Sell 2000,Included,Unclear,Low,Unclear,Low,High,Low,Low,Low,Low,Unclear,Low,Low
+12403793,Turturro 2002,Included,Unclear,Low,Unclear,Low,High,Low,Low,Low,Low,Unclear,Low,Low
+16424282,Ikeno 2005,Included,Unclear,Low,Unclear,Unclear,High,Low,Low,Low,Low,Unclear,Low,Low
+513013,Merry 1979,Included,Unclear,Low,Unclear,Low,High,Low,Low,Low,Low,Unclear,Low,Low
+,,,low risk of bias,,,,,,,,,,,
+,,,high risk of bias,,,,,,,,,,,
+,,,"not reported, so not judgeable - under SYRCLE this is not a failing mark",,,,,,,,,,,

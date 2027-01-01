@@ -1,0 +1,75 @@
+source,record_id,pmid,doi,year,title,primary_exclusion_reason
+Europe PMC / OpenAlex sweep,10.1093/jn/18.1.1,,10.1093/jn/18.1.1,1939,"Retarded Growth, Life Span, Ultimate Body Size and Age Changes in the Albino Rat after Feeding Diets Restricted in Calories",Differential attrition
+PubMed,5829407,5829407,,1965,"Nutrition, onset of disease, and longevity in the rat.",Duplicate / overlapping cohorts
+PubMed,1063408,1063408,,1976,Influence of diet on survival of mice.,No body-weight contrast
+Europe PMC / OpenAlex sweep,the effect of dietary protein and calorie restriction on growth kidney function and survival of male rats,,,1980,"The Effect of Dietary Protein and Calorie Restriction on Growth, Kidney Function, and Survival of Male Rats",Endpoint harmonization
+PubMed,7063854,7063854,,1982,Dietary restriction in mice beginning at 1 year of age: effect on life-span and spontaneous cancer incidence.,Comparator not ad libitum
+PubMed,7117847,7117847,,1982,Effects of intermittent feeding upon growth and life span in rats.,Nonstandard comparator / design
+PubMed,6306089,6306089,,1983,"The effect of dietary restriction of varying duration on survival, tumor patterns, immune function, and body temperature in B10C3F1 female mice.",Nonstandard comparator / design
+PubMed,6608731,6608731,,1984,Effects of food restriction on aging: separation of food intake and adiposity.,Population not comparable
+PubMed,4056321,4056321,,1985,"Nutritional influences on aging of Fischer 344 rats: I. Physical, metabolic, and longevity characteristics.",No body-weight contrast
+PubMed,3958810,3958810,,1986,"The retardation of aging in mice by dietary restriction: longevity, cancer, immunity and lifetime energy intake.",Comparator not ad libitum
+PubMed,3216725,3216725,,1988,The effect of low protein-high dextrin diet and subsequent food restriction upon life prolongation in Fischer 344 male rats.,No body-weight contrast
+PubMed,2394907,2394907,,1990,Dietary restriction alone and in combination with oral ethoxyquin/2-mercaptoethylamine in mice.,Comparator not ad libitum
+PubMed,2138115,2138115,,1990,"Influence of food intake and sexual segregation on longevity, organ weights and the incidence of non-neoplastic and neoplastic diseases in rats.",Nonstandard comparator / design
+PubMed,2313040,2313040,,1990,"Life span, morphology, and pathology of diet-restricted germ-free and conventional Lobund-Wistar rats.",Housing confound
+PubMed,2321437,2321437,,1990,"The effect of food restriction by time-scheduled feeding on the development of body-weight, lifespan and incidence of spontaneous tumours and diseases in male Han:SPRD rats.",Nonstandard comparator / design
+PubMed,1763029,1763029,,1991,Calorie restriction suppresses subgenomic mink cytopathic focus-forming murine leukemia virus transcription and frequency of genomic expression while impairing lymphoma formation.,Population not comparable
+PubMed,1748169,1748169,,1991,Effects of germfree status and food restriction on longevity and growth of mice.,Weight data only in figure
+PubMed,2055832,2055832,,1991,Interaction between exercise and food restriction: effects on longevity of male rats.,Comparator not ad libitum
+PubMed,8073218,8073218,,1994,"Survival, body weight, and spontaneous neoplasms in ad Libitum-fed and food-restricted Fischer-344 rats.",Weight time points not comparable
+PubMed,7817120,7817120,,1994,The effects of overfeeding and dietary restriction on Sprague-Dawley rat survival and early pathology biomarkers of aging.,Endpoint harmonization
+PubMed,8578100,8578100,,1995,"Longevity, body weight, and neoplasia in ad libitum-fed and diet-restricted C57BL6 mice fed NIH-31 open formula diet.",Differential attrition
+PubMed,7743394,7743394,,1995,Source of dietary carbohydrate affects life span of Fischer 344 rats independent of caloric restriction.,Nonstandard comparator / design
+PubMed,7713457,7713457,,1995,"The Biosure Study: influence of composition of diet and food consumption on longevity, degenerative diseases and neoplasia in Wistar rats studied for up to 30 months post weaning.",Nonstandard comparator / design
+PubMed,12587016,12587016,,1997,Effect of Dietary Restriction on Toxicology and Carcinogenesis Studies in F344/N Rats and B6C3F1 Mice.,Nonstandard comparator / design
+PubMed,9495646,9495646,,1997,Effect of early body weight and moderate dietary restriction on the survival of the Sprague-Dawley rat.,Endpoint harmonization
+Europe PMC / OpenAlex sweep,9125781,9125781,,1997,Oral Squamous Cell Carcinoma in Ad Libitum-Fed and Food-Restricted Brown-Norway Rats,No body-weight contrast
+PubMed,10078316,10078316,,1998,Effects of caloric restriction or augmentation in adult rats: longevity and lesion biomarkers of aging.,Heterogeneous initiation age
+PubMed,10197641,10197641,,1999,Dietary intervention at middle age: caloric restriction but not dehydroepiandrosterone sulfate increases lifespan and lifetime cancer incidence in mice.,Comparator not ad libitum
+PubMed,10619312,10619312,,1999,Growth curves and survival characteristics of the animals used in the Biomarkers of Aging Program.,Duplicate / overlapping cohorts
+PubMed,10936928,10936928,,2000,[The influence of dietary restriction on the process of age-related disorders in male Donryu rats].,Weight measured in a different cohort
+PubMed,23604794,23604794,,2000,Studies of aging in ames dwarf mice: Effects of caloric restriction.,Incomplete lifespan follow-up
+PubMed,11695495,11695495,,2001,The effects of different levels of dietary restriction on aging and survival in the Sprague-Dawley rat: implications for chronic studies.,Endpoint harmonization
+Europe PMC / OpenAlex sweep,10.15112/00005098,,10.15112/00005098,2003,Effect of Restricted Feeding Times on the Longevity and Serum Biochemistry of Male Sprague-Dawley Rats,Caloric restriction confounded with feeding schedule
+PubMed,14724654,14724654,,2004,Caloric restriction and body weight independently affect longevity in Wistar rats.,Nonstandard comparator / design
+PubMed,15044709,15044709,,2004,Temporal linkage between the phenotypic and genomic responses to caloric restriction.,Comparator not ad libitum
+PubMed,17054664,17054664,,2006,Does caloric restriction extend life in wild mice?,Population not comparable
+PubMed,18486188,18486188,,2008,Dietary lipoic acid supplementation can mimic or block the effect of dietary restriction on life span.,Modifier and diet-switch design
+PubMed,18287083,18287083,,2008,Nrf2 mediates cancer protection but not prolongevity induced by caloric restriction.,Incomplete lifespan follow-up
+PubMed,18599606,18599606,,2008,"Oral glycotoxins determine the effects of calorie restriction on oxidant stress, age-related diseases, and lifespan.",Comparator not ad libitum
+PubMed,19234595,19234595,,2009,Disruption of growth hormone receptor prevents calorie restriction from improving insulin action and longevity.,Not continuous caloric restriction
+PubMed,19141702,19141702,,2009,Life span extension in mice by food restriction depends on an energy imbalance.,No lifespan endpoint reported
+PubMed,19878144,19878144,,2010,Genetic variation in the murine lifespan response to dietary restriction: from life extension to life shortening.,Requires hierarchical strain-level analysis
+PubMed,20304770,20304770,,2010,Metformin supplementation and life span in Fischer-344 rats.,Differential attrition
+PubMed,21530646,21530646,,2011,Association between life-span extension by caloric restriction and thiol redox state in two different strains of mice.,No lifespan endpoint reported
+PubMed,22265987,22265987,,2012,Potentiation of dietary restriction-induced lifespan extension by polyphenols.,Not continuous caloric restriction
+PubMed,23314750,23314750,,2013,&#x3b2;1-Adrenergic receptor blockade extends the life span of Drosophila and long-lived mice.,Comparator not ad libitum
+Europe PMC / OpenAlex sweep,10.6000/1929-5634.2013.02.01.4,,10.6000/1929-5634.2013.02.01.4,2013,Caloric Restriction Diet Induces Specific Epigenotypes Associated with Life Span Extension,Weight time points not comparable
+PubMed,23349740,23349740,,2013,Telomerase reverse transcriptase synergizes with calorie restriction to increase health span and extend mouse longevity.,Comparator not ad libitum
+PubMed,23941528,23941528,,2014,SIRT1 but not its increased expression is essential for lifespan extension in caloric-restricted mice.,No body-weight contrast
+PubMed,24336818,24336818,,2014,The influence of Shc proteins on life span in mice.,Comparator not ad libitum
+Europe PMC / OpenAlex sweep,effects of calorie restriction on the life span of mice exposed to chronic low dose rate gamma rays,,,2015,Effects of Calorie Restriction on the Life Span of Mice Exposed to Chronic Low Dose-rate Gamma-rays,Comparator not ad libitum
+PubMed,25651884,25651884,,2015,Genetic analysis of a murine QTL for diet restriction on chromosome 15.,No lifespan endpoint reported
+PubMed,25313149,25313149,,2015,The Influence of Dietary Fat Source on Life Span in Calorie Restricted Mice.,Comparator not ad libitum
+PubMed,26700733,26700733,,2016,Circadian clocks govern calorie restriction-mediated life span extension through BMAL1- and IGF-1-dependent mechanisms.,Incomplete lifespan follow-up
+PubMed,28158260,28158260,,2017,Effects of calorie restriction on the lifespan and healthspan of POLG mitochondrial mutator mice.,Population not comparable
+PubMed,28256090,28256090,,2017,Sterol regulatory element-binding protein-1c orchestrates metabolic remodeling of white adipose tissue by caloric restriction.,Endpoint only in an unobtainable supplement; sex of the lifespan cohort not reported
+PubMed,29943496,29943496,,2018,"Role of dietary amino acid balance in diet restriction-mediated lifespan extension, renoprotection, and muscle weakness in aged mice.",Incomplete lifespan follow-up
+PubMed,31742247,31742247,,2019,A nutritional memory effect counteracts benefits of dietary restriction in old mice.,Survival reported only from the switch age
+PubMed,29733330,29733330,,2019,Benefits of Caloric Restriction in Longevity and Chemical-Induced Tumorigenesis Are Transmitted Independent of NQO1.,Endpoint only in an unobtainable supplement
+PubMed,31390311,31390311,,2019,Life-Shortening Effect of Chronic Low-Dose-Rate Irradiation in Calorie-Restricted Mice.,Comparator not ad libitum
+PubMed,31953150,31953150,,2020,Deletion of Nrf2 shortens lifespan in C57BL6/J male mice but does not alter the health and survival benefits of caloric restriction.,Heterogeneous initiation age
+PubMed,34493691,34493691,,2021,Calorie intake rather than food quantity consumed is the key factor for the anti-aging effect of calorie restriction.,Nonstandard comparator / design
+PubMed,34579167,34579167,,2021,Gut Microbiota Predicts Healthy Late-Life Aging in Male Mice.,No lifespan endpoint reported
+PubMed,34713968,34713968,,2021,Reevaluation of the effect of dietary restriction on different recombinant inbred lines of male and female mice.,Requires hierarchical strain-level analysis
+PubMed,33484480,33484480,,2021,"Unlike dietary restriction, rapamycin fails to extend lifespan and reduce transcription stress in progeroid DNA repair-deficient mice.",Population not comparable
+PubMed,35511946,35511946,,2022,Circadian alignment of early onset caloric restriction promotes longevity in male C57BL/6J mice.,Caloric restriction confounded with feeding schedule
+PubMed,36315375,36315375,,2022,Metabolic and physical function are improved with lifelong 15% calorie restriction in aging male mice.,No lifespan endpoint reported
+Europe PMC / OpenAlex sweep,sex differences in lifespan responding to early and late onset dietary restriction,,,2022,SEX DIFFERENCES IN LIFESPAN RESPONDING TO EARLY AND LATE ONSET DIETARY RESTRICTION,No body-weight contrast
+PubMed,36199173,36199173,,2022,SIRT3 deficiency decreases oxidative metabolism capacity but increases lifespan in male mice under caloric restriction.,Comparator not ad libitum
+Europe PMC / OpenAlex sweep,10.3233/nha-220163,,10.3233/nha-220163,2022,Western-style diet does not negatively affect the healthy aging benefits of lifelong restrictive feeding,Differential attrition
+PubMed,37354128,37354128,,2023,The Effects of Graded Levels of Calorie Restriction: XX. Impact of Long-Term Graded Calorie Restriction on Survival and Body Mass Dynamics in Male C57BL/6J Mice.,Incomplete lifespan follow-up
+PubMed,41116750,41116750,,2025,An Ad&#xa0;Libitum-Fed Diet That Matches the Beneficial Lifespan Effects of Caloric Restriction but Acts via Opposite Effects on the Energy-Splicing Axis.,Lifespan not reported by sex
+Citation chasing,40326784,40326784,,2025,Analysis of lifespan across diversity outbred mouse studies identifies multiple longevity-associated loci,No body-weight contrast
+PubMed,42453674,42453674,,2026,WWP1 modulates metabolic adaptation in white adipose tissue but does not significantly modify caloric restriction-induced longevity in mice.,Weight measured in a different cohort

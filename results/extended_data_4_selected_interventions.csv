@@ -1,0 +1,17 @@
+intervention,experiments,mean_lifespan_change_percent,mean_weight_change_percent,mean_cr_associated_component_points,mean_residual_points,verdict,evidence_base,evidence_note
+Calcium pantothenate,2,19.0,12.5,0.0,19.0,Exceeds,Single publication,
+Berberine,1,16.0,0.0,0.0,16.0,Exceeds,Single publication,
+Ergothioneine,1,16.0,20.0,0.0,16.0,Exceeds,Single publication,
+Spermidine,3,15.333333333333334,0.0,0.0,15.333333333333334,Exceeds,Multiple publications,
+CASIN,1,10.0,0.0,0.0,10.0,Exceeds,Single publication,
+Oridonin,1,10.0,0.0,0.0,10.0,Exceeds,Single publication,
+Procyanidin C1,1,9.0,0.0,0.0,9.0,Exceeds,Single publication,Editorial Expression of Concern
+Trametinib,2,8.5,3.5,0.0,8.5,Exceeds,Single publication,
+Melatonin,2,12.0,0.5,3.535,8.465,Exceeds,Multiple publications,
+Green tea extract,2,6.0,4.0,0.0,6.0,Exceeds,Coordinated multi-site ITP,
+Ivabradine,1,6.0,0.0,0.0,6.0,Exceeds,Single publication,
+Alpelisib,2,10.5,-6.0,4.66,5.84,Exceeds,Single publication,
+Rapamycin,24,12.333333333333334,-9.458333333333334,8.170416666666666,4.162916666666667,Marginal,Coordinated multi-site ITP,
+Acarbose,8,10.0,-14.5,12.9825,-2.9825,At or below,Coordinated multi-site ITP,
+Canagliflozin,4,5.75,-12.5,11.1375,-5.3875,At or below,Coordinated multi-site ITP,Sex-specific result
+Metformin,4,-1.25,-8.25,5.445,-6.695,At or below,Multiple publications,Inconsistent across studies

@@ -1,0 +1,6 @@
+# Reproducibility environment for the CR benchmark analysis.
+# Python 3.9 or later. Versions are lower bounds; newer releases work.
+numpy>=1.24
+matplotlib>=3.7
+openpyxl>=3.1
+pillow>=9.5

@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the accompanying manuscript."
+title: "A caloric-restriction benchmark for body weight and lifespan in mouse intervention studies"
+type: dataset
+authors:
+  - family-names: Bouvet
+    given-names: Paul-Edouard
+repository-code: "https://github.com/QuantCell/weight-adjusted-lifespan-benchmark"
+license:
+  - AGPL-3.0-only
+  - CC-BY-4.0

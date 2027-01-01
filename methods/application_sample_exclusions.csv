@@ -1,0 +1,16 @@
+source,Intervention,species,strain,dosage,gender,lifespan_change_percent,weight_change_percent,pubmed_id,Year,first_author,control_lifespan_days,control_lifespan_source,exclusion_reason
+DrugAge Build 6,"2,2'-diaminodiethyl disulfide dihydrochloride",Mus musculus,C3H,10000 ppm food,Female,-11,-34,13711616,1961,HARMAN D,435,"DrugAge Build 6, control_average",Control lifespan below 500 days
+DrugAge Build 6,"2,2'-diaminodiethyl disulfide dihydrochloride",Mus musculus,AKR,10000 ppm food,Male,2,-17,13711616,1961,HARMAN D,288,"DrugAge Build 6, control_average",Control lifespan below 500 days
+DrugAge Build 6,2-mercaptoethylamine hydrochloride,Mus musculus,AKR,10000 ppm food,Male,-3,-10,13711616,1961,HARMAN D,288,"DrugAge Build 6, control_average",Control lifespan below 500 days
+DrugAge Build 6,2-mercaptoethylamine hydrochloride,Mus musculus,C3H,10000 ppm food,Female,26,-1,13711616,1961,HARMAN D,435,"DrugAge Build 6, control_average",Control lifespan below 500 days
+DrugAge Build 6,Cysteine hydrochloride,Mus musculus,C3H,10000 ppm food,Female,-10,-7,13711616,1961,HARMAN D,435,"DrugAge Build 6, control_average",Control lifespan below 500 days
+DrugAge Build 6,Cysteine hydrochloride,Mus musculus,AKR,10000 ppm food,Male,15,2,13711616,1961,HARMAN D,288,"DrugAge Build 6, control_average",Control lifespan below 500 days
+DrugAge Build 6,Hydroxylamine hydrochloride,Mus musculus,C3H,20000 ppm food,Female,-10,-6,13711616,1961,HARMAN D,435,"DrugAge Build 6, control_average",Control lifespan below 500 days
+DrugAge Build 6,Hydroxylamine hydrochloride,Mus musculus,AKR,20000 ppm food,Male,17,-6,13711616,1961,HARMAN D,288,"DrugAge Build 6, control_average",Control lifespan below 500 days
+DrugAge Build 6,Hydroxylamine hydrochloride,Mus musculus,AKR,10000 ppm food,Male,8,-4,13711616,1961,HARMAN D,288,"DrugAge Build 6, control_average",Control lifespan below 500 days
+DrugAge Build 6,Hydroxylamine hydrochloride,Mus musculus,C3H,10000 ppm food,Female,7,2,13711616,1961,HARMAN D,435,"DrugAge Build 6, control_average",Control lifespan below 500 days
+DrugAge Build 6,Levodopa,Mus musculus,Swiss Albino,40000 ppm food,Male,43,-13,850799,1977,Cotzias GC,495,"DrugAge Build 6, control_average",Control lifespan below 500 days
+DrugAge Build 6,Levodopa,Mus musculus,Swiss Albino,20000 ppm food,Male,10,-7,850799,1977,Cotzias GC,495,"DrugAge Build 6, control_average",Control lifespan below 500 days
+DrugAge Build 6,Levodopa,Mus musculus,Swiss Albino,1000 ppm food,Male,7,4,850799,1977,Cotzias GC,495,"DrugAge Build 6, control_average",Control lifespan below 500 days
+DrugAge Build 6,Metformin,Mus musculus,SHR,100 ppm water,Female,92,0,18728386,2008,Anisimov VN,297,"DrugAge Build 6, control_average",Control lifespan below 500 days
+DrugAge Build 6,Thioproline,Mus musculus,CD1/UCadiz,2000 ppm food,Male,29,-10,17115892,2007,Navarro A,434,"DrugAge Build 6, control_average",Control lifespan below 500 days

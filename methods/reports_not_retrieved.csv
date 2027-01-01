@@ -1,0 +1,28 @@
+Reports sought but not obtained,,,,,,,,,,,
+"Reports sought but unavailable through the routes searched. See prisma_screening_ledger.csv for the record-level decisions.",,,,,,,,,,,
+pubmed_id,Year,Title,Screening disposition,Retrieval barrier,source_url,species,strain,dosage,age_at_initiation,gender,
+468413,1979,The effect of long-term food restriction on tumours in rodents.,candidate,paywalled,https://pubmed.ncbi.nlm.nih.gov/468413/,,,,,,
+1102395,1975,Immune function and survival in a long-lived mouse strain subjected to undernutrition.,fulltext,paywalled,https://pubmed.ncbi.nlm.nih.gov/1102395/,,,,,,
+1278267,1976,"Environmental effects on longevity in the male rat: exercise, mating, castration and restricted feeding.",fulltext,paywalled,https://pubmed.ncbi.nlm.nih.gov/1278267/,,,,,,
+2581798,1985,In vivo DNA synthesis in the dietary restricted long-lived rat.,fulltext,no open full text (not in PMC),https://pubmed.ncbi.nlm.nih.gov/2581798/,,Rattus norvegicus,CFY Sprague-Dawley,,weaning,Male
+2922431,1989,Blood glutathione: a biochemical index of life span enhancement in the diet restricted Lobund-Wistar rat.,fulltext,no open full text (not in PMC),https://pubmed.ncbi.nlm.nih.gov/2922431/,,,,,,
+2969916,1988,[Food restriction during the growth stage is related to the extension of life span].,fulltext,paywalled,https://pubmed.ncbi.nlm.nih.gov/2969916/,,,,,,
+3193253,1988,"Modulation of age-related changes in serum 1,25-dihydroxyvitamin D and parathyroid hormone by dietary restriction of Fischer 344 rats.",fulltext,no open full text (not in PMC),https://pubmed.ncbi.nlm.nih.gov/3193253/,,,,,,
+3559752,1987,Genetic Differences in Effects of Food Restriction on Aging in Mice,fulltext,no open full text,https://pubmed.ncbi.nlm.nih.gov/3559752/,,Mus musculus,B6CBAF1,two-thirds of ad libitum consumption,weaning,Male
+3794831,1986,"Meal-timing, circadian rhythms and life span of mice.",fulltext,no open full text (not in PMC),https://pubmed.ncbi.nlm.nih.gov/3794831/,,Mus musculus,CD2F1,,6 weeks,Female
+4045569,1985,Chronic food restriction modulates the advance of senescence in the senescence accelerated mouse (SAM).,fulltext,no open full text (not in PMC),https://pubmed.ncbi.nlm.nih.gov/4045569/,,,,,,
+4096131,1985,Influence of food restriction and body fat on life span and tumour incidence in female outbred Han:NMRI mice and two sublines.,fulltext,paywalled,https://pubmed.ncbi.nlm.nih.gov/4096131/,,,,,,
+6673988,1983,Differential effects of dietary caloric and protein restriction in the aging rat.,fulltext,paywalled,https://pubmed.ncbi.nlm.nih.gov/6673988/,,,,,,
+7548264,1995,Is late-life caloric restriction beneficial?,candidate,paywalled,https://pubmed.ncbi.nlm.nih.gov/7548264/,,,,,,
+7698230,1995,Caloric restriction: conservation of cellular replicative capacity in vitro accompanies life-span extension in mice.,fulltext,no open full text (not in PMC),https://pubmed.ncbi.nlm.nih.gov/7698230/,,,,,,
+7698231,1995,Caloric restriction: conservation of in vivo cellular replicative capacity accompanies life-span extension in mice.,fulltext,no open full text (not in PMC),https://pubmed.ncbi.nlm.nih.gov/7698231/,,,,,,
+9049789,1997,Effect of food restriction on life span and immune functions in long-lived Fischer-344 x Brown Norway F1 rats.,fulltext,no open full text (not in PMC),https://pubmed.ncbi.nlm.nih.gov/9049789/,,Rattus norvegicus,F344 x BN F1,food restriction,,Female
+9177588,1997,Physical activity as a factor in the action of dietary restriction on aging: effects in Fischer 344 rats.,fulltext,paywalled,https://pubmed.ncbi.nlm.nih.gov/9177588/,,,,,,
+10885807,1999,Calorie restriction and spontaneous hepatic tumors in C3H/He mice.,Sought for retrieval,no open full text (not in PMC),https://pubmed.ncbi.nlm.nih.gov/10885807/,,,,,,
+12692087,2003,Life span extension by reduction of the growth hormone-insulin-like growth factor-1 axis: relation to caloric restriction.,fulltext,paywalled,https://pubmed.ncbi.nlm.nih.gov/12692087/,,,,,,
+13867558,1962,Nutrition and longevity in the rat. IV. Food restriction and the radiculoneuropathy of aging rats.,fulltext,no open full text (not in PMC),https://pubmed.ncbi.nlm.nih.gov/13867558/,,Rattus norvegicus,,food restriction,,
+14764355,2002,Survival curve modified through dietary restriction (DR) in male Donryu rats.,candidate,paywalled,https://pubmed.ncbi.nlm.nih.gov/14764355/,,,,,,
+15059645,2004,"The impact of alpha-lipoic acid, coenzyme Q10 and caloric restriction on life span and gene expression patterns in mice.",fulltext,no open full text (not in PMC),https://pubmed.ncbi.nlm.nih.gov/15059645/,,Mus musculus,B6C3F1,CR,14 months,Male
+15316584,2004,Does food restriction increase life span in lean rats?,candidate,no open full text (not in PMC),https://pubmed.ncbi.nlm.nih.gov/15316584/,,Rattus norvegicus,WAG/Rij,Male and female WAG/Rij rats (lean strain); 30% food restriction from 10 mo (males also 20 mo),10 months,Male
+18434714,2008,"Genetic suppression of GH-IGF-1 activity, combined with lifelong caloric restriction, prevents age-related renal damage and prolongs the life span in rats.",fulltext,paywalled,https://pubmed.ncbi.nlm.nih.gov/18434714/,,,,,,
+20222901,2010,FoxO1 is involved in the antineoplastic effect of calorie restriction.,exclude,no open full text,https://pubmed.ncbi.nlm.nih.gov/20222901/,,Mus musculus,C57BL/6 (wild type),30% CR,12 weeks,

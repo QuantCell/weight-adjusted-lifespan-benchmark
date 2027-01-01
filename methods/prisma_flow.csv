@@ -1,0 +1,94 @@
+PRISMA 2020 flow - identification of studies via databases and registers,,,
+"Search sources, deduplication and record eligibility are documented in methods/search_provenance.md. Record-level decisions are in methods/prisma_screening_ledger.csv.",,,
+,,,
+IDENTIFICATION,,,
+Records identified from PubMed,2047,,methods/search_provenance.md
+Records identified from Europe PMC,2016,second-database sweep,methods/search_provenance.md
+Records identified from OpenAlex,3282,second-database sweep,methods/search_provenance.md
+Records identified by citation searching,2,citation chasing on the included reports,methods/prisma_screening_ledger.csv
+Total records identified,7347,,the four rows above
+Duplicate records removed,3804,"matched on PubMed ID, resolved from the DOI where a source omitted it, then on DOI, then on normalised title where that title is distinctive",methods/search_provenance.md
+Records after duplicates removed,3543,,
+Records marked ineligible by automation tools,1055,"no restriction, lifespan and rodent term in the title and abstract, or a publication type the query excludes; not read by a reviewer",methods/search_provenance.md
+Records screened,2486,"2047 from PubMed, 1 from other methods and 438 from the second-database sweep, at title and abstract, single reviewer",methods/prisma_screening_ledger.csv
+Reports entering at the retrieval stage without title / abstract screening,2,"reached by citation chasing on the included reports, so the report was read rather than an abstract screened",methods/prisma_screening_ledger.csv
+SCREENING,,,
+Records excluded at title / abstract,2366,closed vocabulary; see the breakdown below,methods/prisma_screening_ledger.csv
+Reports sought for retrieval,122,,methods/prisma_screening_ledger.csv
+...forwarded by the screen,111,passed title and abstract screening,methods/prisma_screening_ledger.csv
+...screened out but read anyway,9,"excluded at title and abstract, then read in full because the abstract left the judgement open; every one was excluded again on the report",methods/prisma_screening_ledger.csv
+Reports not retrieved,25,"no open route returned a paper. Listed on the 'Reports not retrieved' sheet with what was known of each study before the report was sought; their eligibility was never assessed, so none is counted among the exclusions",methods/prisma_screening_ledger.csv
+Reports assessed for eligibility,97,,methods/prisma_screening_ledger.csv
+"Reports excluded, with reasons",74,see the breakdown below; itemised on 'Excluded Studies',methods/prisma_screening_ledger.csv
+INCLUDED,,,
+Studies included in the benchmark,23,,Baseline sheet
+Experiments included (publication × sex × dose),45,,Baseline sheet
+BY SOURCE - PRISMA 2020 keeps databases and other methods in separate columns,,,
+EXPERIMENTS EXCLUDED WITHIN INCLUDED PUBLICATIONS. Each publication is counted once.,,,
+"Flurkey 20819793: Male/Male/Female included, Female excluded",1,"counted once, as an included study",Baseline + Excluded Studies
+"Zhou 22509016: Male included, Male excluded",1,"counted once, as an included study",Baseline + Excluded Studies
+"Cameron 24764509: Male included, Female excluded",1,"counted once, as an included study",Baseline + Excluded Studies
+Identified by the PubMed query: reports sought,110,,methods/prisma_screening_ledger.csv
+Identified by the PubMed query: not retrieved,23,,methods/prisma_screening_ledger.csv
+Identified by the PubMed query: assessed,87,,methods/prisma_screening_ledger.csv
+"Identified by the PubMed query: excluded, with reasons",65,,methods/prisma_screening_ledger.csv
+Identified by the PubMed query: studies included,22,,Baseline sheet
+Identified by the Europe PMC / OpenAlex sweep: reports sought,10,,methods/prisma_screening_ledger.csv
+Identified by the Europe PMC / OpenAlex sweep: not retrieved,2,,methods/prisma_screening_ledger.csv
+Identified by the Europe PMC / OpenAlex sweep: assessed,8,,methods/prisma_screening_ledger.csv
+"Identified by the Europe PMC / OpenAlex sweep: excluded, with reasons",8,,methods/prisma_screening_ledger.csv
+Identified by the Europe PMC / OpenAlex sweep: studies included,0,,Baseline sheet
+Identified by citation checking: reports sought,2,,methods/prisma_screening_ledger.csv
+Identified by citation checking: not retrieved,0,,methods/prisma_screening_ledger.csv
+Identified by citation checking: assessed,2,,methods/prisma_screening_ledger.csv
+"Identified by citation checking: excluded, with reasons",1,,methods/prisma_screening_ledger.csv
+Identified by citation checking: studies included,1,,Baseline sheet
+,,,
+Title / abstract exclusion reasons,,,
+mechanistic,819,,
+no_cr,280,,
+challenge_survival,197,,
+screened_out_at_title_abstract,197,,
+grey_literature,183,,
+not_primary,166,,
+disease_model,134,,
+not_rodent,127,,
+no_survival,73,,
+nutrient_specific,59,,
+no_continuous_cr,50,,
+no_lifetime,42,,
+human,22,,
+duplicate_cohort,8,,
+no_comparator,5,,
+in_vitro,3,,
+Duplicate / overlapping cohorts,1,,
+,,,
+Full-text exclusion reasons,,,
+Comparator not ad libitum,14,,
+Nonstandard comparator / design,9,,
+No body-weight contrast,7,,
+Incomplete lifespan follow-up,5,,
+No lifespan endpoint reported,5,,
+Population not comparable,5,,
+Differential attrition,4,,
+Endpoint harmonization,4,,
+Caloric restriction confounded with feeding schedule,2,,
+Duplicate / overlapping cohorts,2,,
+Heterogeneous initiation age,2,,
+Not continuous caloric restriction,2,,
+Requires hierarchical strain-level analysis,2,,
+Weight measured in a different cohort,2,,
+Weight time points not comparable,2,,
+Endpoint only in an unobtainable supplement,1,,
+Endpoint only in an unobtainable supplement; sex of the lifespan cohort not reported,1,,
+Housing confound,1,,
+Lifespan not reported by sex,1,,
+Modifier and diet-switch design,1,,
+Survival reported only from the switch age,1,,
+Weight data only in figure,1,,
+,,,
+Screening checks against the calibration register,,,
+Baseline studies present in the search,10,,
+Baseline studies retained by screening,10,,
+Baseline studies missed by screening,0,,
+Excluded register studies also excluded by screening,7,,

@@ -1,0 +1,12 @@
+Copyright (C) 2026 Paul-Edouard Bouvet.
+
+The source code in code/ and residual_calculator.html is licensed under the GNU
+Affero General Public License, version 3 only. See LICENSES/AGPL-3.0-only.txt.
+
+The original data compilation, annotations, figures, configuration and source
+tables in data/, methods/, config/, figures/ and results/, the data block in
+residual_calculator.html and the repository documentation are licensed under
+Creative Commons Attribution 4.0 International. See LICENSES/CC-BY-4.0.txt.
+
+Underlying DrugAge records, bibliographic metadata and excerpts from primary
+papers remain subject to the applicable terms of their sources.

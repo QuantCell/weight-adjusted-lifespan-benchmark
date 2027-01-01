@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<!--
+  SPDX-License-Identifier: AGPL-3.0-only AND CC-BY-4.0
+  Copyright (C) 2026 the authors
+  Residual calculator for the caloric-restriction lifespan benchmark.
+
+  This file carries two licences over different parts of itself. The calculator
+  source is AGPL-3.0-only. The empirical data array assigned to `const D` is
+  CC-BY-4.0 and is delimited below by SPDX-SnippetBegin and SPDX-SnippetEnd
+  markers. AND is the SPDX conjunctive operator: comply with both, each over the
+  part it governs.
+
+  Source: https://github.com/QuantCell/weight-adjusted-lifespan-benchmark
+  Full licence texts in LICENSES/.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Residual calculator | CR benchmark for mouse lifespan studies</title>
+<style>
+  :root{
+    --page:#E9EEF3; --surface:#FFFFFF; --ink:#14212D; --muted:#5B6B7A;
+    --rule:#D3DDE5; --focus:#1F6FB2;
+    --male:#1F77B4; --female:#E1780F; --mixed:#7B4EA3;
+    --above:#1F7A4C; --below:#A8342A;
+    --wash-above:rgba(31,122,76,.08); --wash-below:rgba(168,52,42,.08);
+    --serif:Georgia,"Iowan Old Style","Source Serif 4",Cambria,serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page);color:var(--ink);font-family:var(--sans);
+       font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:28px 20px 40px}
+  header{margin-bottom:22px}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+           color:var(--muted);margin:0 0 8px}
+  h1{font-family:var(--serif);font-weight:600;font-size:clamp(26px,4vw,38px);line-height:1.12;margin:0 0 10px;
+     letter-spacing:-.01em}
+  .lede{margin:0;max-width:62ch;color:var(--muted)}
+  main{display:grid;grid-template-columns:352px minmax(0,1fr);gap:20px;align-items:start}
+  @media (max-width:880px){main{grid-template-columns:1fr}}
+  .card{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:20px}
+  h2{font-family:var(--sans);font-size:11px;letter-spacing:.13em;text-transform:uppercase;
+     color:var(--muted);margin:0 0 16px;font-weight:600}
+  .field{margin-bottom:16px}
+  label{display:block;font-weight:600;font-size:13.5px;margin-bottom:5px}
+  .hint{display:block;font-weight:400;color:var(--muted);font-size:12.5px;margin-top:2px}
+  input[type=number],select{width:100%;font-family:var(--mono);font-size:16px;padding:9px 11px;
+    border:1px solid var(--rule);border-radius:7px;background:#FBFDFE;color:var(--ink)}
+  input:focus-visible,select:focus-visible{outline:2.5px solid var(--focus);outline-offset:1px;border-color:transparent}
+  .readout{border-top:1px solid var(--rule);margin-top:20px;padding-top:16px}
+  .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:6px 0}
+  .row dt{color:var(--muted);font-size:13.5px;margin:0}
+  .row dd{margin:0;font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:16px}
+  .residual dd{font-size:27px;font-weight:600;letter-spacing:-.02em}
+  .verdict{margin-top:14px;padding:11px 14px;border-radius:7px;font-weight:600;font-size:14.5px;
+           display:flex;align-items:center;gap:9px}
+  .verdict .dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+  .v-above{background:var(--wash-above);color:var(--above)} .v-above .dot{background:var(--above)}
+  .v-mid{background:rgba(91,107,122,.10);color:#44586B} .v-mid .dot{background:#44586B}
+  .v-below{background:var(--wash-below);color:var(--below)} .v-below .dot{background:var(--below)}
+  .equation{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin-top:14px;line-height:1.65}
+  figure{margin:0;position:relative}
+  #tip{position:absolute;z-index:5;pointer-events:none;opacity:0;transition:opacity .12s ease;
+       max-width:310px;background:#14212D;color:#F4F8FB;border-radius:8px;padding:9px 11px;
+       box-shadow:0 6px 20px rgba(20,33,45,.28);font-size:12.5px;line-height:1.45}
+  #tip.on{opacity:1}
+  #tip .nm{font-weight:600;font-size:13.5px;display:block;margin-bottom:3px}
+  #tip .ds{color:#AFC3D2;display:block;margin-bottom:6px}
+  #tip .sr{color:#8FA6B8;display:block;font-size:11.5px;margin-bottom:6px}
+  #tip .cnt{display:block;font-weight:600;font-size:12px;color:#FFD9A0;margin-bottom:5px;
+            letter-spacing:.03em;text-transform:uppercase}
+  #tip dl{margin:0;display:grid;grid-template-columns:auto auto;gap:1px 12px}
+  #tip ul.arms{list-style:none;margin:7px 0 0;padding:7px 0 0;border-top:1px solid rgba(255,255,255,.16)}
+  #tip ul.arms li{margin:0 0 6px}
+  #tip ul.arms li:last-child{margin-bottom:0}
+  #tip .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  #tip .nm2{font-weight:600;flex:1 1 auto}
+  #tip .ds2{display:block;color:#8FA6B8;font-size:11px;line-height:1.35;margin-top:1px}
+  #tip .rs{flex:0 0 auto;font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:11.5px;
+           color:#CFE0EC}
+  #tip dt{color:#AFC3D2;margin:0}
+  #tip dd{margin:0;font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+  #tip dd.src{font-family:var(--sans);font-variant-numeric:normal}
+  #plot{touch-action:pan-y}
+  #plot:focus-visible{outline:2.5px solid var(--focus);outline-offset:2px}
+  .hint-hover{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+  svg{display:block;width:100%;height:auto}
+  figcaption{margin-top:12px;font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 18px}
+  .key{display:inline-flex;align-items:center;gap:6px}
+  .key i{width:11px;height:11px;display:inline-block;border-radius:2px}
+  footer{margin-top:22px;border-top:1px solid var(--rule);padding-top:16px;color:var(--muted);font-size:13px;
+         max-width:80ch}
+  footer p{margin:0 0 9px}
+  code{font-family:var(--mono);font-size:12.5px;background:rgba(20,33,45,.05);padding:1px 5px;border-radius:4px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  @media (prefers-reduced-motion:no-preference){
+    #you,#drop,#bracket{transition:transform .18s ease,opacity .18s ease}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="eyebrow">Caloric-restriction benchmark</p>
+  <h1>How much lifespan gain remains after applying the weight-associated caloric-restriction component?</h1>
+  <p class="lede">Enter one experiment to calculate its residual relative to the caloric-restriction benchmark.</p>
+</header>
+
+<main>
+  <section class="card" aria-labelledby="h-arm">
+    <h2 id="h-arm">Experiment</h2>
+
+    <div class="field">
+      <label for="L">Lifespan change (%)
+        <span class="hint">Mean or median, versus the concurrent control.</span></label>
+      <input id="L" type="number" value="12" step="0.1" inputmode="decimal">
+    </div>
+
+    <div class="field">
+      <label for="W">Body-weight difference (%)
+        <span class="hint">Negative when the treated mice are lighter. Use the largest post-treatment
+        difference between group means, following the DrugAge convention.</span></label>
+      <input id="W" type="number" value="-10" step="0.1" inputmode="decimal">
+    </div>
+
+    <div class="field">
+      <label for="S">Sex of the cohort</label>
+      <select id="S">
+        <option value="M" selected>Male</option>
+        <option value="F">Female</option>
+        <option value="X">Mixed or pooled</option>
+      </select>
+    </div>
+
+    <dl class="readout">
+      <div class="row"><dt>Coefficient applied</dt><dd id="beta">0.66</dd></div>
+      <div class="row"><dt>CR-associated component</dt><dd id="C">6.6</dd></div>
+      <div class="row residual"><dt>Residual</dt><dd id="R">+5.4</dd></div>
+    </dl>
+    <p class="verdict v-above" id="verdict" aria-live="polite"><span class="dot"></span><span id="vtext">Exceeds the CR reference</span></p>
+    <p class="equation" id="eq"></p>
+  </section>
+
+  <figure class="card">
+    <h2>Comparison with the benchmark</h2>
+    <svg id="plot" viewBox="0 0 546 542" role="img" aria-labelledby="plot-title">
+      <title id="plot-title">Lifespan gain against body-weight reduction, showing the
+      caloric-restriction benchmark lines and the included DrugAge experiments with positive
+      lifespan change. Experiments on or left of the dashed divider had unchanged or higher body weight.</title>
+      <g id="layers"></g>
+    </svg>
+    <figcaption>
+      <span class="key"><i style="background:var(--male)"></i>Male</span>
+      <span class="key"><i style="background:var(--female)"></i>Female</span>
+      <span class="key"><i style="background:var(--mixed)"></i>Mixed or pooled</span>
+      <span class="key"><i style="background:var(--wash-above);border:1px solid var(--above)"></i>Exceeds reference</span>
+      <span class="key"><i style="background:var(--wash-below);border:1px solid var(--below)"></i>At or below</span>
+      <span class="key">Filled markers are Interventions Testing Program experiments</span>
+    </figcaption>
+    <p class="hint-hover">Hover or tap a data point for the intervention, dose, source and residual.</p>
+    <div id="tip" role="tooltip" aria-hidden="true"></div>
+  </figure>
+</main>
+
+<footer>
+  <p>The residual is the reported lifespan change minus the benchmark value for the observed weight difference.</p>
+  <p>Coefficients are <code id="f-bm"></code> male, <code id="f-bf"></code> female and
+  <code id="f-bx"></code> mixed or pooled, in lifespan percentage points per 1% lower body weight,
+  based on publication-level values from the caloric-restriction studies.</p>
+  <p>The plot shows the <span id="f-n"></span> DrugAge experiments in the deposited workbook with a
+  positive lifespan change. Of these, <span id="f-loss"></span> had lower body weight and
+  <span id="f-flat"></span> had unchanged or higher weight. The benchmark value is zero for experiments
+  with unchanged or higher weight.</p>
+  <p>Workbook SHA-256 <code id="f-sha"></code>. Rebuild with <code>code/rebuild_calculator.py</code>.</p>
+</footer>
+</div>
+
+<script>
+/* SPDX-SnippetBegin
+   SPDX-SnippetCopyrightText: 2026 the authors
+   SPDX-License-Identifier: CC-BY-4.0
+   Embedded empirical data array. Licensed as data, not as calculator source.
+   See LICENSE, section 'Data and derived materials'. */
+const D = {"sourceSha256":"2e1cda5c6c24910ee0a4ad05f036426c3946270014a372c81e2344dc5c3d9f0a","betaM":0.66,"betaF":1.01,"arms":[[7.0,1.0,"F",1,"(R/S)-1,3-butanediol","100000 ppm food","UM-HET3","Strong R",2022],[4.0,9.0,"M",1,"(R/S)-1,3-butanediol","100000 ppm food","UM-HET3","Strong R",2022],[29.0,15.0,"M",1,"16-alpha-hydroxyestradiol","5 ppm food","UM-HET3","Miller RA",2024],[20.0,11.0,"M",1,"17-alpha-estradiol","14.4 ppm food","UM-HET3","Harrison DE",2021],[20.0,19.0,"M",1,"17-alpha-estradiol","14.4 ppm food","UM-HET3","Harrison DE",2021],[15.0,19.0,"M",1,"17-alpha-estradiol","14.4 ppm food","UM-HET3","Strong R",2016],[14.0,1.0,"F",1,"17-alpha-estradiol","14.4 ppm food","UM-HET3","Strong R",2016],[11.0,12.0,"M",1,"17-alpha-estradiol","4.8 ppm food","UM-HET3","Harrison DE",2014],[11.0,7.0,"F",0,"2,4-dinitrophenol","1 ppm water","Swiss Webster","Caldeira da Silva CC",2008],[-0.0,4.0,"M",1,"2,4-dinitrophenol","3 ppm food","UM-HET3","Miller RA",2024],[-1.0,3.0,"M",1,"4-phenylbutyrate","1000 ppm food","UM-HET3","Harrison DE",2024],[13.0,2.0,"F",0,"78c (CD38 inhibitor)","600 ppm food","C57BL/6","Peclat TR",2022],[13.0,15.0,"M",0,"78c (CD38 inhibitor)","600 ppm food","C57BL/6","Peclat TR",2022],[24.0,4.0,"F",1,"Acarbose","2500 ppm food","UM-HET3","Harrison DE",2019],[23.0,5.0,"F",1,"Acarbose","1000 ppm food","UM-HET3","Harrison DE",2014],[21.0,5.0,"F",1,"Acarbose","1000 ppm food","UM-HET3","Harrison DE",2019],[15.0,22.0,"M",1,"Acarbose","1000 ppm food","UM-HET3","Harrison DE",2014],[12.0,16.0,"M",1,"Acarbose","2500 ppm food","UM-HET3","Harrison DE",2019],[8.0,17.0,"M",1,"Acarbose","1000 ppm food","UM-HET3","Harrison DE",2019],[3.0,11.0,"M",1,"Acarbose","400 ppm food","UM-HET3","Harrison DE",2019],[1.0,3.0,"F",0,"Acetaminophen","242 ppm water","C57BL/6J","Hochschild R",1973],[8.0,10.0,"M",0,"Alpelisib","300 ppm food","C57BL/6J","Hedges CP",2023],[4.0,11.0,"F",0,"Alpelisib","300 ppm food","C57BL/6J","Hedges CP",2023],[-0.0,3.0,"F",0,"Alpha-ketoglutarate","20000 ppm food","C57BL/6J","Asadi Shahmirzadi A",2020],[-0.0,6.0,"F",0,"Alpha-ketoglutarate","20000 ppm food","C57BL/6J","Asadi Shahmirzadi A",2020],[-0.0,3.0,"M",1,"Alpha-ketoglutarate","20000 ppm food","UM-HET3","Miller RA",2024],[-8.0,1.0,"F",1,"Alpha-ketoglutarate","20000 ppm food","UM-HET3","Miller RA",2024],[-13.0,4.0,"M",0,"Alpha-ketoglutarate","20000 ppm food","C57BL/6J","Asadi Shahmirzadi A",2020],[-13.0,4.0,"M",0,"Alpha-ketoglutarate","20000 ppm food","C57BL/6J","Asadi Shahmirzadi A",2020],[7.0,9.0,"M",0,"Ascorbic acid","10000 ppm water (1430 ppm bodyweight)","C57BL/6J","Massie HR",1984],[6.0,7.0,"F",0,"Aspirin","113 ppm water","C57BL/6J","Hochschild R",1973],[-0.0,1.0,"F",1,"Aspirin","200 ppm food","UM-HET3","Miller RA",2019],[-0.0,1.0,"M",1,"Aspirin","200 ppm food","UM-HET3","Miller RA",2019],[-0.0,1.0,"F",1,"Aspirin","60 ppm food","UM-HET3","Miller RA",2019],[6.0,3.0,"F",1,"Astaxanthin","4000 ppm food","UM-HET3","Harrison DE",2024],[-1.0,12.0,"M",1,"Astaxanthin","4000 ppm food","UM-HET3","Harrison DE",2024],[-0.0,8.0,"F",0,"Barium acetate","5 ppm water","Swiss","Schroeder HA",1975],[-0.0,16.0,"M",0,"Berberine","50 ppm bodyweight orally in saline","C57BL/6J","Dang Y",2020],[4.0,11.0,"F",0,"Beryllium sulfate","5 ppm water","Swiss","Schroeder HA",1975],[-0.0,5.0,"M",0,"Beta-aminopropionitrile fumarate","3000 ppm water","LAF/J","LaBella F",1978],[-0.0,5.0,"M",0,"Beta-aminopropionitrile fumarate","3000 ppm water","LAF/J","LaBella F",1978],[-0.0,6.0,"M",0,"Beta-aminopropionitrile fumarate","1000 ppm water","LAF/J","LaBella F",1978],[-0.0,6.0,"M",0,"Beta-aminopropionitrile fumarate","1000 ppm water","LAF/J","LaBella F",1978],[-0.0,5.0,"M",0,"Beta-aminopropionitrile fumarate","1000 ppm water","LAF/J","LaBella F",1978],[-0.0,9.0,"M",0,"Beta-carotene","5000 ppm food","C57BL/6J","Massie HR",1986],[-12.0,20.0,"F",0,"Calcium pantothenate","300 ug/day in water","C57BL/6","PELTON RB",1958],[-13.0,18.0,"M",0,"Calcium pantothenate","300 ug/day in water","C57BL/6","PELTON RB",1958],[19.0,1.0,"F",1,"Canagliflozin","180 ppm food (30 ppm bodyweight)","UM-HET3","Miller RA",2020],[9.0,14.0,"M",1,"Canagliflozin","180 ppm food","UM-HET3","Miller RA",2024],[8.0,14.0,"M",1,"Canagliflozin","180 ppm food (30 ppm bodyweight)","UM-HET3","Miller RA",2020],[11.0,1.0,"F",1,"Candesartan cilexetil","30 ppm food","UM-HET3","Harrison DE",2021],[-0.0,4.0,"M",1,"Candesartan cilexetil","30 ppm food","UM-HET3","Harrison DE",2021],[16.0,5.0,"F",1,"Captopril","180 ppm food","UM-HET3","Strong R",2022],[3.0,14.0,"M",1,"Captopril","180 ppm food","UM-HET3","Strong R",2022],[-0.0,10.0,"F",0,"CASIN","25 ppm bodyweight intraperitoneal injection","C57BL/6J","Florian MC",2020],[28.0,18.0,"M",0,"Chloroquine","50 ppm water","NMRI","Doeppner TR",2022],[1.0,5.0,"F",0,"Chloroquine","39.5 ppm water","C57BL/6J","Hochschild R",1973],[17.0,1.0,"F",0,"Chlorpheniramine","2.28 ppm water","C57BL/6J","Hochschild R",1973],[11.0,4.0,"F",0,"Chlorpheniramine","0.762 ppm water","C57BL/6J","Hochschild R",1973],[9.0,5.0,"F",1,"Curcumin","2000 ppm food","UM-HET3","Strong R",2013],[-2.0,3.0,"M",1,"Curcumin","2000 ppm food","UM-HET3","Strong R",2013],[-6.0,2.0,"M",0,"Dehydroepiandrosterone sulfate","25 ppm water","C57BL/6","Pugh TD",1999],[-10.0,1.0,"M",1,"Dimethyl fumarate","120 ppm food","UM-HET3","Harrison DE",2024],[14.0,3.0,"F",0,"Dimethylaminoethyl p-chlorophenoxyacetate","702 ppm water","C57BL/6J","Hochschild R",1973],[22.0,20.0,"F",0,"Ethoxyquin","5000 ppm food","C3H","Comfort A",1971],[11.0,18.0,"M",0,"Ethoxyquin","5000 ppm food","C3H","Comfort A",1971],[3.0,7.0,"M",1,"Fisetin","600 ppm food fed on a repeated cycle of 3 days on and 11 days off","UM-HET3","Harrison DE",2024],[-0.0,1.0,"F",1,"Fisetin","600 ppm food fed continuously","UM-HET3","Harrison DE",2024],[-2.0,6.0,"M",1,"Fish oil","15000 ppm food","UM-HET3","Strong R",2016],[-2.0,2.0,"F",1,"Fish oil","50000 ppm food","UM-HET3","Strong R",2016],[8.0,2.0,"F",1,"Geranylgeranylacetone","600 ppm food","UM-HET3","Harrison DE",2021],[5.0,5.0,"M",1,"Geranylgeranylacetone","600 ppm food","UM-HET3","Harrison DE",2021],[10.0,4.0,"F",1,"Glycine","80000 ppm food","UM-HET3","Miller RA",2019],[-0.0,6.0,"M",1,"Glycine","80000 ppm food","UM-HET3","Miller RA",2019],[-2.0,7.0,"F",1,"Green tea extract","2000 ppm food","UM-HET3","Strong R",2013],[-6.0,5.0,"M",1,"Green tea extract","2000 ppm food","UM-HET3","Strong R",2013],[5.0,6.0,"M",0,"Hesperetin","700 ppm food (100 ppm/day bodyweight)","C57BL/6","Yeh CH",2022],[-0.0,5.0,"M",1,"Hydralazine","30 ppm food","UM-HET3","Miller RA",2024],[-8.0,4.0,"M",1,"Hydralazine","30 ppm food","UM-HET3","Miller RA",2024],[6.0,8.0,"M",0,"Icariin","200 ppm food","C57BL/6","Zhang SQ",2015],[-0.0,1.0,"F",1,"Inulin","600 ppm food","UM-HET3","Miller RA",2019],[-0.0,6.0,"M",0,"Ivabradine","50 ppm/day bodyweight in water","C57BL/6J","Gent S",2015],[13.0,9.0,"F",0,"L2-Cmu (IGF-1R antagonist)","20 ppm/weekly i.p. injection","CB6F1","Mao K",2018],[-3.0,3.0,"M",0,"L-deprenyl","0.25 ppm bodyweight 3x/week subcutaneous injection","B6D2F1","Archer JR",1996],[-7.0,4.0,"F",0,"L-deprenyl","0.25 ppm bodyweight 3x/week subcutaneous injection","B6CBAF1","Archer JR",1996],[-8.0,7.0,"M",0,"L-deprenyl","0.25 ppm bodyweight 3x/week subcutaneous injection","B6CBAF1","Archer JR",1996],[3.0,16.0,"F",0,"Lead acetate","25 ppm water","Swiss","Schroeder HA",1975],[13.0,10.0,"M",0,"LY444711 (GHS-R1a agonist)","30 ppm pill","C57BL/6J","Kaiser KA",2023],[12.0,3.0,"F",1,"Meclizine","800 ppm food","UM-HET3","Harrison DE",2024],[2.0,8.0,"M",1,"Meclizine","800 ppm food","UM-HET3","Harrison DE",2024],[15.0,2.0,"F",1,"Medium-chain triglyceride oil","60000 ppm food","UM-HET3","Strong R",2013],[7.0,18.0,"F",0,"Melatonin","10 ppm water during night","BALB/c","Pierpaoli W",1994],[-8.0,6.0,"F",0,"Melatonin","20 ppm water during night for 5 consecutive days every week (month?)","CBA","Anisimov VN",2001],[-8.0,7.0,"F",0,"Mercuric chloride","5 ppm water","Swiss","Schroeder HA",1975],[7.0,6.0,"M",0,"Metformin","1000 ppm food","C57BL/6J","Martin-Montalvo A",2013],[-4.0,1.0,"F",1,"Methylene blue","27 ppm food","UM-HET3","Harrison DE",2014],[29.0,2.0,"M",0,"Methylmercury acetate","1 ppm water","Swiss","Schroeder HA",1975],[-15.0,2.0,"F",0,"Methylmercury acetate","1 ppm water","Swiss","Schroeder HA",1975],[14.0,10.0,"M",0,"Metoprolol","315 ppm food","C3B6F1","Spindler SR",2013],[6.0,4.0,"M",1,"MIF098 (CD74 antagonist)","240 ppm food","UM-HET3","Harrison DE",2021],[-1.0,1.0,"M",1,"Mycophenolic acid","6.7 ppm food","UM-HET3","Harrison DE",2024],[-0.0,6.0,"M",0,"Nebivolol","270 ppm food","C3B6F1","Spindler SR",2013],[14.0,5.0,"F",0,"Nickelous acetate","5 ppm water","Swiss","Schroeder HA",1975],[24.0,12.0,"M",0,"Nordihydroguaiaretic acid","3500 ppm food (3.71 ppm/day bodyweight)","B6C3F1","Spindler SR",2015],[18.0,1.0,"M",0,"Nordihydroguaiaretic acid","4500 ppm food (4.77 ppm/day bodyweight)","B6C3F1","Spindler SR",2015],[13.0,8.0,"M",0,"Nordihydroguaiaretic acid","2500 ppm food (2.65 ppm/day bodyweight)","B6C3F1","Spindler SR",2015],[2.0,4.0,"M",0,"N-tert-butyl-alpha-phenylnitrone","250 ppm water","C57BL/6J","Saito K",1998],[-0.0,10.0,"M",0,"Oridonin","2 ppm bodyweight intraperitoneal injection 1 week/month","C57BL/6J","An Y",2022],[-2.0,4.0,"M",1,"Oxaloacetate","2200 ppm food","UM-HET3","Strong R",2013],[-4.0,3.0,"F",1,"Oxaloacetate","2200 ppm food","UM-HET3","Strong R",2013],[2.0,1.0,"F",1,"PB125 (carnosol, withaferin A and luteolin)","4.7 ppm carnosol, 9 ppm luteolin, and 0.47ppm withaferin A food","UM-HET3","Strong R",2022],[4.0,2.0,"M",0,"p-fluorophenylalanine","2 mM water","CBA","Holliday R",1978],[-0.0,9.0,"X",0,"Procyanidin C1","20 ppm bodyweight oral gavage for 3 days every 2 weeks","C57BL/6J","Xu Q",2021],[6.0,3.0,"F",1,"Protandim","600 ppm food 10-17 months, 1200 ppm food (17 months-death)","UM-HET3","Strong R",2016],[3.0,7.0,"M",1,"Protandim","600 ppm food 10-17 months, 1200 ppm food (17 months-death)","UM-HET3","Strong R",2016],[20.0,26.0,"F",1,"Rapamycin","42 ppm food","UM-HET3","Miller RA",2014],[19.0,23.0,"M",1,"Rapamycin","42 ppm food","UM-HET3","Miller RA",2014],[15.0,7.0,"F",0,"Rapamycin","14 ppm food","C57BL/6J","Fok WC",2014],[13.0,14.0,"M",0,"Rapamycin","8 ppm/day bodyweight intraperitoneal injection","C57BL/6JNia","Bitto A",2016],[13.0,15.0,"F",1,"Rapamycin","42 ppm food","UM-HET3","Strong R",2020],[12.0,11.0,"M",1,"Rapamycin","42 ppm food","UM-HET3","Strong R",2020],[11.0,13.0,"M",1,"Rapamycin","14 ppm food","UM-HET3","Miller RA",2014],[11.0,14.0,"M",0,"Rapamycin","14 ppm food","C57BL/6J","Fok WC",2014],[11.0,4.0,"F",1,"Rapamycin","42 ppm food","UM-HET3","Strong R",2020],[10.0,10.0,"M",1,"Rapamycin","14 ppm food (2.24 ppm/day bodyweight)","UM-HET3","Miller RA",2011],[10.0,9.0,"M",1,"Rapamycin","42 ppm food every other month","UM-HET3","Strong R",2020],[9.0,11.0,"M",1,"Rapamycin","42 ppm food","UM-HET3","Strong R",2020],[8.0,10.0,"F",0,"Rapamycin","1.5 ppm bodyweight subcutaneous injection 3 times a week for 2 weeks followed by a 2-week break","129/Sv","Anisimov VN",2011],[8.0,8.0,"F",1,"Rapamycin","42 ppm food every other month","UM-HET3","Strong R",2020],[7.0,7.0,"F",0,"Rapamycin","2 ppm bodyweight intraperitoneal injection every 5 days","C57BL/6J.Nia","Arriola Apelo SI",2016],[6.0,18.0,"F",1,"Rapamycin","14 ppm food (2.24 ppm/day bodyweight)","UM-HET3","Miller RA",2011],[6.0,3.0,"M",1,"Rapamycin","4.7 ppm food","UM-HET3","Miller RA",2014],[4.0,21.0,"F",1,"Rapamycin","14 ppm food","UM-HET3","Miller RA",2014],[4.0,16.0,"F",1,"Rapamycin","4.7 ppm food","UM-HET3","Miller RA",2014],[3.0,13.0,"M",0,"Rapamycin","128 ppm food","C57BL/6JNia","Bitto A",2016],[-7.0,9.0,"F",0,"Rapamycin","128 ppm food","C57BL/6JNia","Bitto A",2016],[3.0,5.0,"F",1,"Resveratrol","300 ppm food","UM-HET3","Strong R",2013],[-3.0,3.0,"M",1,"Resveratrol","300 ppm food","UM-HET3","Strong R",2013],[2.0,2.0,"M",1,"SG1002 (hydrogen sulfide donor)","240 ppm food","UM-HET3","Harrison DE",2024],[1.0,1.0,"F",1,"SG1002 (hydrogen sulfide donor)","240 ppm food","UM-HET3","Harrison DE",2024],[-2.0,5.0,"M",1,"Sodium thiosulfate","10000 ppm food","UM-HET3","Miller RA",2024],[-0.0,10.0,"F",0,"Spermidine","3 mM water","C57BL/6J","Eisenberg T",2016],[-0.0,12.0,"F",0,"Spermidine","0.3mM water","C57BL/6J","Eisenberg T",2016],[-0.0,24.0,"M",0,"Spermidine","3 mM water","C57BL/6","Yue F",2017],[8.0,9.0,"M",0,"SRT1720 (SIRT1 activator)","1330 ppm food (100 ppm/day bodyweight)","C57BL/6J","Mitchell SJ",2014],[2.0,6.0,"M",1,"Syringaresinol","300 ppm food","UM-HET3","Strong R",2022],[10.0,12.0,"F",0,"Taurine","1000 ppm/day bodyweight gavage","C57BL/6J","Singh P",2023],[5.0,11.0,"M",0,"Tetrahydrocurcumin","2000 ppm food","C57BL/6JHsd","Kitani K",2007],[5.0,3.0,"M",0,"Tetrahydrocurcumin","2000 ppm food","C57BL/6JHsd","Kitani K",2007],[7.0,7.0,"M",1,"Ursodeoxycholic acid","5000 ppm food","UM-HET3","Strong R",2016],[14.0,12.0,"F",0,"Vanadyl sulfate","5 ppm water","Swiss","Schroeder HA",1975],[-4.0,10.0,"M",0,"Trametinib","1.44 ppm food","C3B6F1","Gkioni L",2025],[-3.0,7.0,"F",0,"Trametinib","1.44 ppm food","C3B6F1","Gkioni L",2025],[10.0,17.0,"F",0,"Rapamycin","42 ppm food every other week","C3B6F1","Gkioni L",2025],[11.0,17.0,"M",0,"Rapamycin","42 ppm food every other week","C3B6F1","Gkioni L",2025],[10.0,6.0,"M",0,"Empagliflozin","30 ppm bodyweight per day, in food","C57BL/6J","Long J",2024],[-20.0,16.0,"M",0,"Ergothioneine","55 ppm water (4-5 ppm/day bodyweight)","C57BL/6J","Katsube M",2024],[35.0,26.0,"M",0,"Hymecromone","50000 ppm food","C57BL/6J","Nagy N",2024]]};
+/* SPDX-SnippetEnd */
+const BM = D.betaM, BF = D.betaF,
+  // Mixed and pooled cohorts take the midpoint of the two coefficients, rounded to the two
+  // decimals the benchmark is stated in - the rule crbench.mixed_beta applies, so the page
+  // and the code agree. Integer arithmetic because (0.66 + 1.01) / 2 is 0.835, which binary
+  // floating point stores just below the tie: Math.round and toFixed would both give 0.83.
+  BX = Math.round((Math.round(D.betaM * 100) + Math.round(D.betaF * 100)) / 2) / 100;
+const XMIN = -20, XMAX = 50, YMAX = 50;
+const M = {l:52, r:14, t:14, b:46}, PW = 480, PH = 480;
+const sx = v => M.l + (v - XMIN) / (XMAX - XMIN) * PW;
+const sy = v => M.t + PH - v / YMAX * PH;
+const X0 = sx(0);                    // the no-weight-change line
+const COL = {M:'#1F77B4', F:'#E1780F', X:'#7B4EA3'};
+const betaFor = s => s === 'M' ? BM : s === 'F' ? BF : BX;
+const NS = 'http://www.w3.org/2000/svg';
+
+function el(tag, attrs, parent){
+  const n = document.createElementNS(NS, tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+function marker(g, x, y, sex, itp, r, opacity){
+  const c = COL[sex], common = {fill: itp ? c : '#fff', stroke: c, 'stroke-width': 1.2, opacity};
+  if (sex === 'M') return el('circle', Object.assign({cx:x, cy:y, r:r}, common), g);
+  if (sex === 'F') return el('rect', Object.assign({x:x-r, y:y-r, width:2*r, height:2*r}, common), g);
+  return el('polygon', Object.assign({points:`${x},${y-r*1.25} ${x+r*1.25},${y} ${x},${y+r*1.25} ${x-r*1.25},${y}`}, common), g);
+}
+
+const PTS = [];
+const SEXNAME = { M: 'male', F: 'female', X: 'mixed or pooled' };
+let hoverRing = null;
+
+function round1(x){
+  // Excel rounds halves away from zero; binary floating point makes toFixed(1)
+  // round 13.35 down to 13.3. toPrecision(15) restores the decimal intent first,
+  // so the web tool and the workbook calculator always agree.
+  const s = x < 0 ? -1 : 1;
+  return s * Math.round(Number((Math.abs(x) * 10).toPrecision(15))) / 10;
+}
+function fmt1(x){ return round1(x).toFixed(1); }
+function fmtSigned(x){ const v = round1(x); return (v >= 0 ? '+' : '') + v.toFixed(1); }
+
+function residualOf(a){
+  const b = betaFor(a[2]);
+  return a[1] - b * Math.max(0, a[0]);
+}
+
+function showTip(pt, clientX, clientY){
+  const tip = document.getElementById('tip');
+  // Arms can share a coordinate, most often on the no-weight-change line. A single arm
+  // gets the full labelled read-out; co-located arms are listed so none is hidden.
+  const group = PTS.filter(q => q.a[0] === pt.a[0] && q.a[1] === pt.a[1]).map(q => q.a);
+  const verdictOf = R => R <= 0 ? 'At or below' : R <= 5 ? 'Marginal' : 'Exceeds';
+
+  if (group.length === 1){
+    const a = group[0], R = residualOf(a);
+    tip.innerHTML =
+      `<span class="nm"></span><span class="ds"></span>` +
+      `<dl><dt>Lifespan change</dt><dd>${fmt1(a[1])}%</dd>` +
+      `<dt>Weight reduction</dt><dd>${fmt1(a[0])}%</dd>` +
+      `<dt>Residual</dt><dd>${fmtSigned(R)} (${verdictOf(R)})</dd>` +
+      `<dt>Cohort</dt><dd>${SEXNAME[a[2]]}${a[3] ? ', ITP' : ''}</dd>` +
+      `<dt>Source</dt><dd class="src"></dd></dl>`;
+    tip.querySelector('.nm').textContent  = a[4];
+    tip.querySelector('.ds').textContent  = [a[5], a[6]].filter(Boolean).join(' \u00b7 ');
+    tip.querySelector('.src').textContent = [a[7], a[8]].filter(Boolean).join(' ') || 'not recorded';
+  } else {
+    const a0 = group[0];
+    tip.innerHTML =
+      `<span class="cnt">${group.length} experiments at this point</span>` +
+      `<dl><dt>Lifespan change</dt><dd>${fmt1(a0[1])}%</dd>` +
+      `<dt>Weight reduction</dt><dd>${fmt1(a0[0])}%</dd></dl>` +
+      `<ul class="arms">` + group.map(a => {
+        const R = residualOf(a);
+        return `<li><div class="hd"><span class="nm2"></span>` +
+               `<span class="rs">${fmtSigned(R)} (${verdictOf(R)})</span></div>` +
+               `<span class="ds2"></span></li>`;
+      }).join('') + `</ul>`;
+    const lis = tip.querySelectorAll('.arms li');
+    group.forEach((a, i) => {
+      lis[i].querySelector('.nm2').textContent = a[4];
+      lis[i].querySelector('.ds2').textContent =
+        [a[5], a[6], [a[7], a[8]].filter(Boolean).join(' ')].filter(Boolean).join(' \u00b7 ');
+    });
+  }
+
+  tip.classList.add('on');
+  tip.setAttribute('aria-hidden', 'false');
+
+  const fig = document.getElementById('plot').parentElement;
+  const box = fig.getBoundingClientRect(), tb = tip.getBoundingClientRect();
+  let left = clientX - box.left + 14, top = clientY - box.top - tb.height - 10;
+  if (left + tb.width > box.width - 4) left = clientX - box.left - tb.width - 14;
+  if (top < 4) top = clientY - box.top + 16;
+  tip.style.left = Math.max(4, left) + 'px';
+  tip.style.top = Math.max(4, top) + 'px';
+
+  const g = document.getElementById('layers');
+  if (!hoverRing) hoverRing = el('circle', { fill: 'none', stroke: '#14212D', 'stroke-width': 1.8 }, g);
+  hoverRing.setAttribute('cx', pt.x);
+  hoverRing.setAttribute('cy', pt.y);
+  hoverRing.setAttribute('r', group.length > 1 ? 9 : 7.5);
+  hoverRing.setAttribute('opacity', 1);
+}
+
+function hideTip(){
+  const tip = document.getElementById('tip');
+  tip.classList.remove('on');
+  tip.setAttribute('aria-hidden', 'true');
+  if (hoverRing) hoverRing.setAttribute('opacity', 0);
+}
+
+function nearest(clientX, clientY){
+  const svg = document.getElementById('plot'), r = svg.getBoundingClientRect();
+  if (!r.width) return null;
+  const vx = (clientX - r.left) / r.width * 546, vy = (clientY - r.top) / r.height * 542;
+  let best = null, bd = 11 * 11;            // squared pick radius, in viewBox units
+  for (const pt of PTS){
+    const dx = pt.x - vx, dy = pt.y - vy, d = dx * dx + dy * dy;
+    if (d < bd){ bd = d; best = pt; }
+  }
+  return best;
+}
+
+function build(){
+  const g = document.getElementById('layers');
+  const up = Math.max(BM, BF), dn = Math.min(BM, BF);
+
+  // The CR-associated component is zero for experiments with unchanged or higher weight.
+  el('rect', {x:sx(XMIN), y:sy(YMAX), width:X0 - sx(XMIN), height:sy(0) - sy(YMAX),
+              fill:'var(--wash-above)'}, g);
+  el('polygon', {points:`${X0},${sy(0)} ${sx(XMAX)},${sy(up*XMAX)} ${sx(XMAX)},${sy(YMAX)} ${X0},${sy(YMAX)}`,
+                 fill:'var(--wash-above)'}, g);
+  el('polygon', {points:`${X0},${sy(0)} ${sx(XMAX)},${sy(dn*XMAX)} ${sx(XMAX)},${sy(0)}`,
+                 fill:'var(--wash-below)'}, g);
+
+  // grid
+  for (let v = XMIN + 10; v <= XMAX; v += 10){
+    el('line', {x1:sx(v), y1:sy(0), x2:sx(v), y2:sy(YMAX), stroke:'#D3DDE5', 'stroke-width':1}, g);
+  }
+  for (let v = 10; v <= YMAX; v += 10){
+    el('line', {x1:sx(XMIN), y1:sy(v), x2:sx(XMAX), y2:sy(v), stroke:'#D3DDE5', 'stroke-width':1}, g);
+  }
+  for (let v = XMIN; v <= XMAX; v += 10){
+    const tx = el('text', {x:sx(v), y:sy(0)+20, 'text-anchor':'middle', fill:'#5B6B7A',
+                           'font-size':12, 'font-family':'var(--mono)'}, g);
+    tx.textContent = v;
+  }
+  for (let v = 0; v <= YMAX; v += 10){
+    const ty = el('text', {x:sx(XMIN)-9, y:sy(v)+4, 'text-anchor':'end', fill:'#5B6B7A',
+                           'font-size':12, 'font-family':'var(--mono)'}, g); ty.textContent = v;
+  }
+  // axes, plus the zero-weight-change divider
+  el('line', {x1:sx(XMIN), y1:sy(0), x2:sx(XMAX), y2:sy(0), stroke:'#14212D', 'stroke-width':1.3}, g);
+  el('line', {x1:sx(XMIN), y1:sy(0), x2:sx(XMIN), y2:sy(YMAX), stroke:'#14212D', 'stroke-width':1.3}, g);
+  el('line', {x1:X0, y1:sy(0), x2:X0, y2:sy(YMAX), stroke:'#8FA6B8', 'stroke-width':1.2,
+              'stroke-dasharray':'3 3'}, g);
+  const gain = el('text', {x:X0 - 6, y:sy(YMAX) + 15, 'text-anchor':'end', fill:'#5B6B7A',
+                           'font-size':11.5}, g);
+  gain.textContent = 'weight gained';
+  const noloss = el('text', {x:X0 + 6, y:sy(YMAX) + 15, 'text-anchor':'start', fill:'#5B6B7A',
+                             'font-size':11.5}, g);
+  noloss.textContent = 'weight lost';
+  const xl = el('text', {x:sx((XMIN + XMAX) / 2), y:sy(0)+41, 'text-anchor':'middle',
+                         fill:'#14212D', 'font-size':13}, g);
+  xl.textContent = 'Body-weight reduction (%)';
+  const yl = el('text', {x:14, y:sy(25), 'text-anchor':'middle', fill:'#14212D', 'font-size':13,
+                         transform:`rotate(-90 14 ${sy(25)})`}, g);
+  yl.textContent = 'Lifespan change (%)';
+
+  // published record
+  const ref = el('g', {}, g);
+  D.arms.forEach((a, i) => {
+    const node = marker(ref, sx(a[0]), sy(a[1]), a[2], a[3], 3.4, .42);
+    PTS.push({ x: sx(a[0]), y: sy(a[1]), a: a });
+    // native title so the information is reachable without a pointer
+    const t = document.createElementNS(NS, 'title');
+    t.textContent = `${a[4]}${a[5] ? ', ' + a[5] : ''}; ${SEXNAME[a[2]]}, ` +
+                    `${a[3] ? 'ITP' : 'non-ITP'}; ${a[1]}% lifespan, ${a[0]}% weight loss` +
+                    `${a[7] ? ' (' + a[7] + (a[8] ? ' ' + a[8] : '') + ')' : ''}`;
+    node.appendChild(t);
+  });
+
+  // benchmark lines
+  // reference lines: y = beta*x where weight falls, y = 0 where it does not
+  el('line', {x1:sx(XMIN), y1:sy(0), x2:X0, y2:sy(0), stroke:COL.M, 'stroke-width':2.2, opacity:.55}, g);
+  el('line', {x1:X0, y1:sy(0), x2:sx(XMAX), y2:sy(BM*XMAX), stroke:COL.M, 'stroke-width':2.2}, g);
+  el('line', {x1:X0, y1:sy(0), x2:sx(XMAX), y2:sy(BF*XMAX), stroke:COL.F, 'stroke-width':2.2,
+              'stroke-dasharray':'8 5'}, g);
+
+  // the decomposition: component as a segment, residual as the remainder
+  el('line', {id:'drop', x1:0, y1:0, x2:0, y2:0, stroke:'#14212D', 'stroke-width':2.4,
+              'stroke-linecap':'round', opacity:.75}, g);
+  el('line', {id:'bracket', x1:0, y1:0, x2:0, y2:0, stroke:'#14212D', 'stroke-width':1.1,
+              'stroke-dasharray':'2 3', opacity:.5}, g);
+  el('g', {id:'you'}, g);
+}
+
+function update(){
+  const L = parseFloat(document.getElementById('L').value);
+  const W = parseFloat(document.getElementById('W').value);
+  const s = document.getElementById('S').value;
+  const b = betaFor(s);
+  const ok = Number.isFinite(L) && Number.isFinite(W);
+  const C = ok ? b * Math.max(0, -W) : 0;
+  const R = ok ? L - C : 0;
+
+  document.getElementById('beta').textContent = b.toFixed(3).replace(/0$/, '');
+  document.getElementById('C').textContent = ok ? fmt1(C) : '--';
+  document.getElementById('R').textContent = ok ? fmtSigned(R) : '--';
+
+  const v = document.getElementById('verdict'), vt = document.getElementById('vtext');
+  v.className = 'verdict ' + (!ok ? 'v-mid' : R <= 0 ? 'v-below' : R <= 5 ? 'v-mid' : 'v-above');
+  vt.textContent = !ok ? 'Enter a lifespan change and a weight difference'
+                  : R <= 0 ? 'At or below the CR reference'
+                  : R <= 5 ? 'Marginal'
+                           : 'Exceeds the CR reference';
+  document.getElementById('eq').textContent = ok
+    ? `R = L \u2212 \u03B2 \u00D7 max(0, \u2212W)\n  = ${L.toFixed(1)} \u2212 ${b} \u00D7 ${Math.max(0,-W).toFixed(1)}\n  = ${R.toFixed(1)} points`
+    : '';
+
+  const you = document.getElementById('you'), drop = document.getElementById('drop'),
+        br = document.getElementById('bracket');
+  you.innerHTML = '';
+  const xv = -W;                                   // weight reduction; negative when weight was gained
+  const inRange = ok && L >= 0 && L <= YMAX && xv >= XMIN && xv <= XMAX;
+  [drop, br].forEach(n => n.setAttribute('opacity', inRange ? (n.id === 'drop' ? .75 : .5) : 0));
+  if (!inRange) return;
+
+  const x = sx(xv), yTop = sy(L), yLine = sy(Math.min(C, YMAX));
+  drop.setAttribute('x1', x); drop.setAttribute('y1', yTop);
+  drop.setAttribute('x2', x); drop.setAttribute('y2', yLine);
+  br.setAttribute('x1', sx(XMIN)); br.setAttribute('y1', yTop);
+  br.setAttribute('x2', x);     br.setAttribute('y2', yTop);
+  const halo = el('circle', {cx:x, cy:yTop, r:11, fill:'#fff', opacity:.9}, you);
+  marker(you, x, yTop, s, 1, 6.5, 1).setAttribute('stroke-width', 2);
+  el('circle', {cx:x, cy:yTop, r:11, fill:'none', stroke:'#14212D', 'stroke-width':1.5}, you);
+}
+
+build();
+// footer figures come from the embedded data, not from prose, so they cannot drift
+document.getElementById('f-bm').textContent = BM.toFixed(2);
+document.getElementById('f-bf').textContent = BF.toFixed(2);
+document.getElementById('f-bx').textContent = BX.toFixed(3).replace(/0$/, '');
+document.getElementById('f-n').textContent    = D.arms.length;
+document.getElementById('f-sha').textContent  = D.sourceSha256.slice(0, 16) + '\u2026';
+document.getElementById('f-loss').textContent = D.arms.filter(a => a[0] > 0).length;
+document.getElementById('f-flat').textContent = D.arms.filter(a => a[0] <= 0).length;
+['L','W','S'].forEach(id => {
+  const n = document.getElementById(id);
+  n.addEventListener('input', update);
+  n.addEventListener('change', update);
+});
+update();
+
+// Hover uses nearest-point picking rather than per-marker targets, because the
+// published arms overlap and each marker is only a few pixels across.
+(function attachHover(){
+  const svg = document.getElementById('plot');
+  let last = null;
+  const move = e => {
+    const pt = nearest(e.clientX, e.clientY);
+    if (!pt){ if (last){ hideTip(); last = null; } return; }
+    if (pt !== last){ last = pt; }
+    showTip(pt, e.clientX, e.clientY);
+  };
+  svg.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') move(e); });
+  svg.addEventListener('pointerdown', move);
+  // A tap fires pointerleave immediately, so only a departing mouse dismisses the tooltip;
+  // on touch it persists until the next tap somewhere else.
+  svg.addEventListener('pointerleave', e => {
+    if (e.pointerType === 'mouse'){ hideTip(); last = null; }
+  });
+  document.addEventListener('pointerdown', e => {
+    if (!svg.contains(e.target)){ hideTip(); last = null; }
+  });
+})();
+</script>
+</body>
+</html>

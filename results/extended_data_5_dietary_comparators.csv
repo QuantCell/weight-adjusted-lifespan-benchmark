@@ -1,0 +1,14 @@
+intervention,sex,pubmed_id,species,experiments,lifespan_change_percent,weight_change_percent,residual_points,residual_min,residual_max
+Intermittent fasting (1 day/week),Female,39385029,Mus musculus,1,12.0,-11.9,-0.019000000000000128,,
+Intermittent fasting (2 days/week),Female,39385029,Mus musculus,1,11.0,-18.6,-7.786000000000001,,
+Every-other-day feeding,Male,2402168,Mus musculus,9,10.61,-14.52,0.13279999999999959,-19.5566,19.5334
+8 h time-restricted feeding,Male,42230994,Mus musculus,1,12.0,-16.5,1.1099999999999994,,
+8 h time-restricted feeding,Female,42230994,Mus musculus,1,5.0,-9.8,-4.8980000000000015,,
+12 h time-restricted feeding,Male,42230994,Mus musculus,1,3.0,-7.5,-1.9500000000000002,,
+12 h time-restricted feeding,Female,42230994,Mus musculus,1,3.0,-8.1,-5.180999999999999,,
+4 h time-restricted feeding (light phase),Female,37437544,Mus musculus,1,4.0,-4.0,-0.040000000000000036,,
+8 h time-restricted feeding (light phase),Female,37437544,Mus musculus,1,2.0,-3.0,-1.0300000000000002,,
+Methionine restriction (80%),Male,8001743,Rattus norvegicus,1,42.0,-65.0,-0.8999999999999986,,
+Methionine restriction (80%),Male,8429371,Rattus norvegicus,1,29.5,-72.0,-18.020000000000003,,
+Isoleucine restriction,Male,37939658,Mus musculus,1,33.0,-33.0,11.219999999999999,,
+Isoleucine restriction,Female,37939658,Mus musculus,1,7.0,-34.0,-27.340000000000003,,
